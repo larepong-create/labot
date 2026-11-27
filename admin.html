@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<title>OT Lab หัวหน้า</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#ff8fbb">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+
+/* Bright-pink Lab OT tool. Staff phone form · head review report · A4 monthly sheet in the paper form's own columns.
+   Pending = amber, approved = green, rejected = red; nothing else is coloured. */
+:root {
+  --bg: #fff5f9; --surface: #ffffff; --sunk: #fff8fb; --ink: #3a1426; --muted: #8a6375; --line: #f6d9e6;
+  --accent: #e0457f; --accent-deep: #b42a62; --accent-soft: #ffe3ef; --accent-line: #f7b3cf; --accent-ink: #ffffff;
+  --good: #1f8a55; --good-soft: #dcf2e5; --warn: #a86400; --warn-soft: #fff1d6; --bad: #c4302b; --bad-soft: #fde3e1;
+  --shadow: 0 1px 2px rgba(120, 20, 60, .05), 0 8px 26px rgba(120, 20, 60, .09);
+  --paper: #ffffff; --paper-ink: #1b1b1b; --paper-line: #8f8f8f; --paper-fill: #0d3b8f; --paper-head: #9b1c1c;
+  --f-display: "Bai Jamjuree", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Thai", "Sarabun", "Leelawadee UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1a0f15; --surface: #24161e; --sunk: #1f1219; --ink: #f7e8ef; --muted: #c4a3b3; --line: #43283a;
+  --accent: #ff7aa8; --accent-deep: #ffb3cd; --accent-soft: #4a1a31; --accent-line: #823155; --accent-ink: #2b0716;
+  --good: #63c98c; --good-soft: #173323; --warn: #f2b453; --warn-soft: #3b2c10; --bad: #f08378; --bad-soft: #42201d;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #1a0f15; --surface: #24161e; --sunk: #1f1219; --ink: #f7e8ef; --muted: #c4a3b3; --line: #43283a;
+  --accent: #ff7aa8; --accent-deep: #ffb3cd; --accent-soft: #4a1a31; --accent-line: #823155; --accent-ink: #2b0716;
+  --good: #63c98c; --good-soft: #173323; --warn: #f2b453; --warn-soft: #3b2c10; --bad: #f08378; --bad-soft: #42201d;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.3; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.muted { color: var(--muted); } .small { font-size: .84rem; } .num { font-variant-numeric: tabular-nums; } .mono { font-family: var(--f-mono); font-size: .86em; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.top-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.mk { width: 40px; height: 40px; flex: none; }
+.brand b { font-family: var(--f-display); display: block; line-height: 1.2; }
+.brand span { font-size: .78rem; color: var(--muted); display: block; }
+.grow { flex: 1; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; padding: 3px; background: var(--sunk); gap: 2px; flex-wrap: wrap; }
+.seg button { border: 0; background: none; padding: 6px 12px; border-radius: 9px; cursor: pointer; font-size: .86rem; color: var(--muted); font-weight: 500; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.demo { font-size: .78rem; color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 3px 10px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 22px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 16px; }
+
+.i { width: 100%; border: 1px solid var(--line); background: var(--sunk); border-radius: 12px; padding: 10px 12px; font-size: 1rem; min-width: 0; }
+textarea.i { resize: vertical; min-height: 64px; }
+.i:focus { outline: none; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
+.lbl { font-weight: 600; font-size: .92rem; display: block; margin-bottom: 6px; }
+.lbl em { font-style: normal; color: var(--bad); }
+.lbl small { font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: .92rem; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-deep); font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--accent-line); background: var(--surface); color: var(--accent-deep); border-radius: 12px; padding: 9px 16px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.good { background: var(--good); border-color: var(--good); color: #fff; }
+.btn.dng { color: var(--bad); border-color: var(--bad-soft); }
+.btn.sm { padding: 4px 11px; font-size: .84rem; border-radius: 10px; }
+.btn.ghost { border-color: transparent; background: none; color: var(--muted); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.err { color: var(--bad); font-size: .9rem; }
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 1px 10px; font-size: .76rem; font-weight: 600; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.p-pending { background: var(--warn-soft); color: var(--warn); }
+.p-approved { background: var(--good-soft); color: var(--good); }
+.p-rejected { background: var(--bad-soft); color: var(--bad); }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 12px; font-size: .9rem; z-index: 20; }
+
+/* staff form */
+.phone { max-width: 470px; width: 100%; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; }
+@media (max-width: 520px) { .cwrap { padding: 0 !important; } .phone { border-radius: 0; border: 0; box-shadow: none; } }
+.chead { background: linear-gradient(135deg, #ff7fb0, #d9367a); color: #fff; padding: 16px 18px; display: flex; gap: 12px; align-items: center; }
+.chead .mk { width: 46px; height: 46px; border-radius: 13px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.chead b { font-family: var(--f-display); font-size: 1.08rem; display: block; line-height: 1.3; }
+.chead span { font-size: .82rem; opacity: .92; display: block; }
+.cbody { padding: 18px; display: grid; gap: 16px; }
+.animal { border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 10px; background: var(--sunk); position: relative; }
+.animal .n { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.animal .rm { position: absolute; right: 8px; top: 6px; }
+.animal .grid3 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px; }
+.animal .i { background: var(--surface); }
+.hrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.tm { display: flex; align-items: center; gap: 6px; }
+.tm .i { padding-inline: 8px; text-align: center; }
+.tm b { font-size: 1.2rem; }
+.hrs .chip { padding: 8px 0; text-align: center; border-radius: 12px; }
+.cfoot { padding: 0 18px 20px; display: grid; gap: 10px; }
+.cfoot .btn { padding-block: 13px; font-size: 1rem; }
+.mine { display: grid; gap: 8px; }
+.mine .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .9rem; }
+.okbox { display: grid; gap: 10px; justify-items: center; text-align: center; padding-block: 6px; }
+.okbox .ic { width: 62px; height: 62px; border-radius: 50%; background: var(--good-soft); color: var(--good); display: grid; place-items: center; }
+
+/* head report */
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.head h1 { font-size: 1.5rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+.staff { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 960px) { .staff { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .staff { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sc { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 12px 14px; text-align: left; cursor: pointer; display: grid; gap: 2px; box-shadow: var(--shadow); }
+.sc.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.sc .nm { font-weight: 600; }
+.sc .fn { font-size: .76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc .v { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sc .v small { font-size: .8rem; font-weight: 500; color: var(--muted); margin-left: 3px; }
+.sc .pd { font-size: .78rem; color: var(--warn); font-weight: 600; min-height: 1.2em; }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bar .i { width: auto; padding: 7px 10px; font-size: .9rem; }
+.tblw { overflow-x: auto; }
+table.t { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 880px; }
+table.t th, table.t td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.t th { color: var(--muted); font-weight: 500; font-size: .78rem; white-space: nowrap; }
+table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.t tr.pend { background: color-mix(in srgb, var(--warn-soft) 45%, transparent); }
+table.t .an div + div { margin-top: 3px; }
+table.t .act { white-space: nowrap; }
+table.t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); }
+.empty { padding: 26px; text-align: center; color: var(--muted); }
+.modal { position: fixed; inset: 0; background: rgba(40, 5, 20, .45); z-index: 30; display: grid; place-items: center; padding: 16px; }
+.mbox { background: var(--surface); border-radius: 16px; padding: 20px; width: min(440px, 100%); display: grid; gap: 12px; }
+
+/* A4 */
+.paper-wrap { overflow-x: auto; padding-bottom: 8px; }
+.paper { width: 1123px; margin: 0 auto; background: var(--paper); color: var(--paper-ink); padding: 34px 40px; box-shadow: var(--shadow); font: 12.5px/1.5 var(--f-body); }
+.paper h2 { text-align: center; color: var(--paper-head); font-size: 18px; margin-bottom: 4px; }
+.paper .sub { text-align: center; margin-bottom: 12px; font-size: 13px; }
+.paper table { width: 100%; border-collapse: collapse; }
+.paper th, .paper td { border: 1px solid var(--paper-ink); padding: 4px 6px; vertical-align: top; }
+.paper th { font-weight: 700; text-align: center; background: #f3f3f3; }
+.paper td { color: var(--paper-fill); }
+.paper td.c { text-align: center; }
+.paper tfoot td { color: var(--paper-ink); font-weight: 700; }
+.paper .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; text-align: center; }
+.paper .sign div span { display: inline-block; min-width: 220px; border-bottom: 1px dotted var(--paper-line); margin-bottom: 4px; }
+
+[hidden] { display: none !important; }
+.sk i { display: block; height: 14px; border-radius: 6px; background: var(--sunk); margin: 10px 0; }
+.toast.bad { background: var(--bad); color: #fff; }
+
+.who { display: flex; align-items: center; gap: 8px; font-size: .86rem; }
+.login { min-height: 70vh; display: grid; place-items: center; }
+.login .panel { width: min(400px, 100%); display: grid; gap: 14px; }
+.banner { background: var(--warn-soft); border-radius: 12px; padding: 10px 14px; font-size: .86rem; }
+.banner b { color: var(--warn); }
+.f { display: grid; gap: 5px; font-size: .88rem; font-weight: 500; min-width: 0; }
+.hint { font-size: .8rem; color: var(--muted); font-weight: 400; }
+.stack { display: grid; gap: 14px; }
+.qrbox { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.qrbox .qr { background: #fff; padding: 10px; border-radius: 12px; width: 190px; height: 190px; display: grid; place-items: center; border: 1px solid var(--line); }
+.qrbox .qr img, .qrbox .qr canvas { width: 170px !important; height: 170px !important; }
+table.u { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.u th, table.u td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+table.u th { color: var(--muted); font-weight: 500; font-size: .8rem; }
+.check { display: flex; gap: 8px; align-items: center; font-size: .9rem; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+@media (max-width: 720px) { .hide-m { display: none !important; } }
+@media (min-width: 721px) { .tm-m { display: none; } }
+.edit-h { display: inline-flex; gap: 4px; align-items: center; }
+.edit-h select { padding: 3px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+@media (max-width: 720px) {
+  table.t { min-width: 0; }
+  table.t thead { display: none; }
+  table.t, table.t tbody, table.t tr, table.t td { display: block; }
+  table.t tr { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; position: relative; }
+  table.t td { border: 0; padding: 2px 0; }
+  table.t td.n { text-align: left; }
+  table.t td[data-l]::before { content: attr(data-l); color: var(--muted); font-size: .76rem; margin-right: 6px; }
+  table.t td:first-child { position: absolute; right: 12px; top: 10px; padding: 0; }
+  table.t td.act { padding-top: 8px; }
+  table.t td:empty { display: none; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body { background: #fff; }
+  .top, .head, .toast, body::before { display: none !important; }
+  .wrap { display: block; max-width: none; padding: 0 !important; }
+  .paper-wrap { overflow: visible; padding: 0; }
+  .paper { box-shadow: none; margin: 0; width: 297mm; padding: 10mm 12mm; font-size: 11.5px; }
+  .paper tr { break-inside: avoid; }
+}
+</style>
+
+<div id="app"><main class="wrap"><div class="panel sk"><i></i><i></i><i></i></div></main></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = window.APP_API_URL ? String(window.APP_API_URL) : '';
+  var LIVE = !!API;
+  var MARK = '<defs><linearGradient id="otBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6e7"/><stop offset=".55" stop-color="#ffa8cb"/><stop offset="1" stop-color="#ff86b4"/></linearGradient><radialGradient id="otGl" cx=".3" cy=".12" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="otLq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff86b0"/><stop offset="1" stop-color="#ec3f80"/></linearGradient><linearGradient id="otCk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb21f"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="url(#otBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="url(#otGl)"/><rect x="2" y="2" width="44" height="44" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/><path d="M9 11l1 2.2 2.2 1-2.2 1L9 17.4l-1-2.2-2.2-1 2.2-1z" fill="#fff"/><circle cx="39" cy="10" r="1.6" fill="#fff" opacity=".85"/><g transform="rotate(-12 21 25)"><rect x="12.5" y="6.5" width="17" height="5" rx="2.5" fill="#ffffff" stroke="#f07aa8" stroke-width="1"/><path d="M14.5 11.5h13v20a6.5 6.5 0 0 1-13 0z" fill="#ffffff" stroke="#f07aa8" stroke-width="1"/><path d="M14.5 20.5h13v11a6.5 6.5 0 0 1-13 0z" fill="url(#otLq)"/><circle cx="18.4" cy="25.6" r="1.5" fill="#5a1633"/><circle cx="23.6" cy="25.6" r="1.5" fill="#5a1633"/><circle cx="18.9" cy="25.1" r=".5" fill="#fff"/><circle cx="24.1" cy="25.1" r=".5" fill="#fff"/><path d="M19.6 28.4q1.4 1.3 2.8 0" stroke="#5a1633" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="16.6" cy="28.6" rx="1.6" ry="1" fill="#fff" opacity=".55"/><ellipse cx="25.4" cy="28.6" rx="1.6" ry="1" fill="#fff" opacity=".55"/><path d="M17 14v4" stroke="#ffd1e3" stroke-width="1.6" stroke-linecap="round"/></g><circle cx="35" cy="34.5" r="8.6" fill="url(#otCk)" stroke="#fff" stroke-width="2.2"/><path d="M35 29.8v4.9l3.2 2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  function mk() { return '<svg class="mk" viewBox="0 0 48 48" aria-hidden="true">' + MARK + '</svg>'; }
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  var MON = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  function bkk() { return new Date(Date.now() + 7 * 3600000); }
+  function thisMonth() { var d = bkk(); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1); }
+  function dmy(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? (+m[3]) + '/' + (+m[2]) + '/' + String(+m[1] + 543).slice(2) : ''; }
+  function tdot(t) { return String(t || '').replace(':', '.'); }
+  function monthLabel(ym) { return MON[+ym.slice(5, 7) - 1] + ' ' + (+ym.slice(0, 4) + 543); }
+  function hrs(min) { var h = Math.floor(min / 60), m = min % 60; return h + (m ? '.' + pad(m) : ''); }
+  function hrsText(min) { var h = Math.floor(min / 60), m = min % 60; return ((h ? h + ' ชม.' : '') + (m ? (h ? ' ' : '') + m + ' นาที' : '')) || '0'; }
+  function pill(s) { return '<span class="pill p-' + s + '">' + { pending: 'รอตรวจ', approved: 'อนุมัติ', rejected: 'ไม่อนุมัติ' }[s] + '</span>'; }
+  function toast(t, bad) { var el = document.createElement('div'); el.className = 'toast' + (bad ? ' bad' : ''); el.setAttribute('role', 'status'); el.textContent = t; document.body.appendChild(el); setTimeout(function () { el.remove(); }, bad ? 4500 : 2400); }
+  function modal(html) { var m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true">' + html + '</div>'; m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('[data-close]')) m.remove(); }); document.body.appendChild(m); return m; }
+  function busy(btn, p) { if (btn) btn.disabled = true; return p.then(function (r) { if (btn) btn.disabled = false; return r; }, function (e) { if (btn) btn.disabled = false; toast(e.message, true); throw e; }); }
+
+  // ---------- โหมดตัวอย่าง: ทำงานในเบราว์เซอร์เมื่อยังไม่ได้ใส่ลิงก์ Apps Script ----------
+  var Demo = (function () {
+    var KEY = 'labot_demo_v1', db;
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    function nowS() { var t = new Date(Date.now() + 7 * 3600000); return t.getUTCFullYear() + '-' + p2(t.getUTCMonth() + 1) + '-' + p2(t.getUTCDate()) + ' ' + p2(t.getUTCHours()) + ':' + p2(t.getUTCMinutes()) + ':' + p2(t.getUTCSeconds()); }
+    var CFG = {
+      orgName: 'โรงพยาบาลสัตว์เมืองเอก', dept: 'แผนกห้องปฏิบัติการ (LAB)', headTitle: 'อภาภรณ์ ดีอุดม (พี่แอน) หัวหน้าแผนก Lab',
+      staff: [{ nick: 'พี่แอน', name: 'อภาภรณ์ ดีอุดม' }, { nick: 'แก้ม', name: 'ชนิตา สุวรรณ' }, { nick: 'โบ', name: 'ธณัฏฐภร นาราศรี' }, { nick: 'อั๋น', name: 'อรพิน คนคล่อง' }, { nick: 'เอย', name: 'จิราวรรณ ผ่องใส' }],
+      doctors: ['อ.เอก', 'อ.บรุ๊ค', 'อ.คม', 'อ.กาย', 'อ.ใบเตย', 'อ.แต้ว', 'อ.แชมป์', 'อ.มิลค์', 'อ.ฝ้าย', 'อ.การ์ตูน', 'อ.เนย', 'อ.ลูกตาล', 'อ.น้ำหวาน', 'อ.นาว', 'อ.วิว', 'อ.พริ้ง', 'อ.เลนน่อน', 'อ.อร', 'อ.จูแอม', 'อ.แปม K3', 'อ.กุ๊ก', 'อ.ปาล์ม', 'อ.พลอย', 'อ.พราว'],
+      tests: ['CBC', 'Blood chem', 'ตรวจเลือดด่วน', 'Cross match', 'Electrolyte (K)', 'Blood gas', 'Urinalysis', 'ส่งตรวจ Lab นอก'],
+      maxMinutes: 240, appUrl: ''
+    };
+    function seed() {
+      var ym = nowS().slice(0, 7), out = [], n = 0, names = {}; CFG.staff.forEach(function (s) { names[s.nick] = s.name; });
+      function R(day, time, staff, animals, tests, min, status, note) {
+        n++; var d = ym + '-' + p2(Math.min(day, +nowS().slice(8, 10)));
+        out.push({ id: 'OT' + String(+ym.slice(0, 4) + 543).slice(2) + ym.slice(5, 7) + '-' + String(n).padStart(3, '0'), createdAt: d + ' ' + time + ':00', date: d, time: time, staff: staff, staffName: names[staff], animals: animals, tests: tests, minutes: min, note: note || '', status: status, reviewer: status === 'pending' ? '' : 'พี่แอน', reviewedAt: status === 'pending' ? '' : d + ' 09:00:00', reason: status === 'rejected' ? 'ทำต่อจากรายการก่อนหน้า นับรวมแล้ว' : '' });
+      }
+      R(2, '19:48', 'แก้ม', [{ pet: 'ทองคำ', opd: 'MA69-1251', dr: 'อ.เอก' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'approved');
+      R(3, '22:06', 'แก้ม', [{ pet: 'ข้าวปุ้น', opd: 'MA69-1255', dr: 'อ.เนย' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'approved');
+      R(5, '20:00', 'อั๋น', [{ pet: 'ร้อยล้าน', opd: 'MA69-347', dr: 'อ.ลูกตาล' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'approved');
+      R(8, '20:37', 'แก้ม', [{ pet: 'มะลิ', opd: 'MA69-1673', dr: 'อ.วิว' }, { pet: 'ส้มโอ', opd: 'MA69-1663', dr: 'อ.ลูกตาล' }], 'ตรวจเลือดด่วน + Blood chem', 90, 'approved');
+      R(10, '23:00', 'เอย', [{ pet: 'ยะลิ', opd: 'MA69-4074', dr: 'อ.มิลค์' }], 'ตรวจเลือดด่วน', 120, 'approved');
+      R(12, '20:18', 'เอย', [{ pet: 'ทุนา', opd: 'MA69-1883', dr: 'อ.วิว' }], 'Cross match + ตรวจเลือดด่วน', 90, 'rejected');
+      R(15, '21:52', 'โบ', [{ pet: 'เบียร์', opd: 'K369-2609', dr: 'อ.บรุ๊ค' }], 'Electrolyte (K) + ตรวจเลือดด่วน', 90, 'approved', 'ส่งจากสาขาคลองสาม');
+      R(18, '20:20', 'อั๋น', [{ pet: 'ขนมปัง', opd: 'MA69-1933', dr: 'อ.ลูกตาล' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'pending');
+      R(22, '19:45', 'แก้ม', [{ pet: 'Believe', opd: 'MA68-3028', dr: 'อ.ลูกตาล' }, { pet: 'ลูมะ', opd: 'K469-1103', dr: 'อ.แปม K3' }, { pet: 'โบจิ', opd: 'K469-822', dr: 'อ.นาว' }], 'CBC + Blood chem', 60, 'pending', '3 ตัวในรอบเดียว');
+      R(24, '20:10', 'พี่แอน', [{ pet: 'Tiger', opd: 'MA67-2210', dr: 'อ.พริ้ง' }], 'ตรวจเลือดด่วน + Cross match', 60, 'pending');
+      return out;
+    }
+    function load() { try { db = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { db = null; } if (!db) db = { rows: seed(), cfg: JSON.parse(JSON.stringify(CFG)), users: [{ username: 'admin', name: 'พี่แอน', role: 'admin', pw: 'admin1234', active: true }] }; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { } }
+    var sess = {};
+    function who(t) { var u = sess[t] || (t === 'demo' ? db.users[0] : null); if (!u) throw new Error('SESSION_EXPIRED'); return u; }
+    function chkMin(m) { m = +m; if (!(m >= 30 && m <= db.cfg.maxMinutes && m % 30 === 0)) throw new Error('จำนวนชั่วโมงไม่ถูกต้อง'); return m; }
+    load();
+    return {
+      config: function () { load(); var c = db.cfg; return { orgName: c.orgName, dept: c.dept, staff: c.staff, doctors: c.doctors, tests: c.tests, maxMinutes: c.maxMinutes, today: nowS().slice(0, 10) }; },
+      submit: function (d) {
+        load(); var st = db.cfg.staff.filter(function (x) { return x.nick === d.staff; })[0]; if (!st) throw new Error('กรุณาเลือกชื่อผู้ปฏิบัติ');
+        if (d.date > nowS().slice(0, 10)) throw new Error('วันที่ต้องไม่เกินวันนี้');
+        var pre = 'OT' + String(+d.date.slice(0, 4) + 543).slice(2) + d.date.slice(5, 7) + '-', n = db.rows.filter(function (r) { return r.id.indexOf(pre) === 0; }).length + 1;
+        var r = { id: pre + String(n).padStart(3, '0'), createdAt: nowS(), date: d.date, time: d.time, staff: st.nick, staffName: st.name, animals: d.animals.map(function (a) { return { pet: a.pet, opd: a.opd.toUpperCase(), dr: a.dr }; }), tests: d.tests.join(' + '), minutes: chkMin(d.minutes), note: d.note || '', status: 'pending', reviewer: '', reviewedAt: '', reason: '' };
+        db.rows.push(r); save(); return r;
+      },
+      mine: function (nick, ym) { load(); return db.rows.filter(function (r) { return !r.deleted && r.staff === nick && r.date.slice(0, 7) === ym; }).map(function (r) { return { id: r.id, date: r.date, time: r.time, pets: r.animals.map(function (a) { return a.pet; }), minutes: r.minutes, status: r.status, reason: r.reason }; }); },
+      login: function (u, p) { load(); var x = db.users.filter(function (y) { return y.username === String(u).trim().toLowerCase() && y.pw === p && y.active !== false; })[0]; if (!x) throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'); var t = 'd' + Math.random().toString(36).slice(2); sess[t] = x; return { token: t, user: { username: x.username, name: x.name, role: x.role } }; },
+      logout: function (t) { delete sess[t]; return true; },
+      bootstrap: function (t) { var u = who(t), c = db.cfg; return { user: { username: u.username, name: u.name, role: u.role }, config: { orgName: c.orgName, dept: c.dept, headTitle: c.headTitle, staff: c.staff, appUrl: c.appUrl, maxMinutes: c.maxMinutes } }; },
+      list: function (t, ym) { who(t); load(); var m = {}; m[nowS().slice(0, 7)] = 1; var rows = db.rows.filter(function (r) { if (r.deleted) return false; m[r.date.slice(0, 7)] = 1; return r.date.slice(0, 7) === ym; }); return { rows: rows, months: Object.keys(m).sort().reverse() }; },
+      review: function (t, ids, status, reason) {
+        var u = who(t); if (status === 'rejected' && !reason) throw new Error('กรุณาระบุเหตุผลที่ไม่อนุมัติ');
+        var out = []; db.rows.forEach(function (r) { if (ids.indexOf(r.id) < 0) return; r.status = status; r.reviewer = status === 'pending' ? '' : u.name; r.reviewedAt = status === 'pending' ? '' : nowS(); r.reason = status === 'rejected' ? reason : ''; out.push(r); }); save(); return out;
+      },
+      setMinutes: function (t, id, m) { var u = who(t), r = db.rows.filter(function (x) { return x.id === id; })[0]; m = chkMin(m); r.note = (r.note ? r.note + ' · ' : '') + 'แก้ชั่วโมงจาก ' + (r.minutes / 60) + ' เป็น ' + (m / 60) + ' โดย ' + u.name; r.minutes = m; save(); return r; },
+      remove: function (t, id) { who(t); db.rows.forEach(function (r) { if (r.id === id) r.deleted = true; }); save(); return true; },
+      changePassword: function (t, o, n) { var u = who(t); if (u.pw !== o) throw new Error('รหัสผ่านเดิมไม่ถูกต้อง'); if (String(n).length < 6) throw new Error('รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัวอักษร'); u.pw = n; save(); return true; },
+      listUsers: function (t) { who(t); return db.users.map(function (u) { return { username: u.username, name: u.name, role: u.role, active: u.active !== false }; }); },
+      saveUser: function (t, x) { who(t); var u = db.users.filter(function (y) { return y.username === x.username; })[0]; if (!u) { if (String(x.password || '').length < 6) throw new Error('ผู้ใช้ใหม่ต้องตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร'); u = { username: x.username }; db.users.push(u); } u.name = x.name; u.role = x.role; u.active = x.active !== false; if (x.password) u.pw = x.password; save(); return true; },
+      getSettings: function (t) { who(t); var s = JSON.parse(JSON.stringify(db.cfg)); s.webAppUrl = ''; return s; },
+      saveSettings: function (t, p) { who(t); Object.keys(p).forEach(function (k) { db.cfg[k] = p[k]; }); save(); return true; },
+      _reset: function () { try { localStorage.removeItem(KEY); } catch (e) { } load(); }
+    };
+  })();
+
+
+  function call(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    var p = LIVE ? fetch(API, { method: 'POST', redirect: 'follow', credentials: 'omit', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { if (!r.ok) throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (' + r.status + ')'); return r.json(); }, function () { throw new Error('ไม่มีสัญญาณอินเทอร์เน็ต หรือเชื่อมต่อเซิร์ฟเวอร์ไม่ได้'); })
+      .then(function (j) { if (j && j.error) throw new Error(j.error); return j.ok; })
+      : new Promise(function (res, rej) { setTimeout(function () { try { res(JSON.parse(JSON.stringify(Demo[fn].apply(null, args)))); } catch (e) { rej(e); } }, 120); });
+    return p.catch(function (e) { var m = String((e && e.message) || e); if (m.indexOf('SESSION_EXPIRED') >= 0) { logout(true); throw new Error('หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบใหม่'); } throw new Error(m); });
+  }
+  function authed(fn) { return call.apply(null, [fn, S.token].concat(Array.prototype.slice.call(arguments, 1))); }
+
+  var S = { token: null, user: null, cfg: null, view: 'report', month: thisMonth(), months: [thisMonth()], rows: null, who: '', st: '', sel: {} };
+  var $app = $('#app');
+  function staffName(n) { var s = (S.cfg.staff || []).filter(function (x) { return x.nick === n; })[0]; return s ? s.name : n; }
+
+  // ---------- auth ----------
+  function viewLogin(msg) {
+    $app.innerHTML = '<main class="wrap"><div class="login"><form class="panel" id="lf"><div class="brand">' + mk() + '<div><b>บันทึก OT แผนก Lab</b><span>สำหรับหัวหน้า · ตรวจสอบและอนุมัติ</span></div></div>' +
+      '<label class="f"><span>ชื่อผู้ใช้</span><input class="i" id="lu" autocomplete="username" autocapitalize="off" required></label><label class="f"><span>รหัสผ่าน</span><input class="i" id="lp" type="password" autocomplete="current-password" required></label>' +
+      '<div class="err" id="lerr">' + esc(msg || '') + '</div><button class="btn pri" type="submit" id="lbtn">เข้าสู่ระบบ</button>' +
+      (!LIVE ? '<div class="banner"><b>โหมดตัวอย่าง</b> ข้อมูลสมมุติในเบราว์เซอร์นี้ · <button class="btn sm" type="button" id="demoIn">เข้าแบบตัวอย่าง (admin)</button></div>' : '') + '</form></div></main>';
+    function go(u, p) { var b = $('#lbtn'); b.disabled = true; $('#lerr').textContent = ''; call('login', u, p).then(function (r) { S.token = r.token; store('labot_token', r.token); start(); }, function (e) { b.disabled = false; $('#lerr').textContent = e.message; }); }
+    $('#lf').onsubmit = function (e) { e.preventDefault(); go($('#lu').value, $('#lp').value); };
+    if ($('#demoIn')) $('#demoIn').onclick = function () { go('admin', 'admin1234'); };
+  }
+  function start() {
+    call('bootstrap', S.token).then(function (b) { S.user = b.user; S.cfg = b.config; shell(); var v = location.hash.slice(1); go(/^(report|paper|settings|account)$/.test(v) ? v : 'report'); load(); },
+      function () { S.token = null; store('labot_token', null); viewLogin(''); });
+  }
+  function logout(expired) { if (S.token && !expired) call('logout', S.token).catch(function () { }); S.token = null; S.user = null; S.rows = null; store('labot_token', null); viewLogin(expired ? 'หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบใหม่' : ''); }
+  function shell() {
+    var tabs = [['report', 'ตรวจสอบ OT'], ['paper', 'ใบสรุป A4']]; if (S.user.role === 'admin') tabs.push(['settings', 'ตั้งค่า']); tabs.push(['account', 'บัญชี']);
+    $app.innerHTML = '<div class="top"><div class="top-in"><div class="brand">' + mk() + '<div><b>OT แผนก Lab</b><span>' + esc(S.cfg.orgName) + '</span></div></div><span class="grow"></span>' +
+      '<div class="seg" id="tabs">' + tabs.map(function (t) { return '<button type="button" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' + (!LIVE ? '<span class="demo">โหมดตัวอย่าง</span>' : '') + '</div></div><main class="wrap" id="view"></main>';
+    $$('#tabs button').forEach(function (b) { b.onclick = function () { go(b.dataset.v); }; });
+  }
+  function go(v, keep) {
+    S.view = v; $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
+    try { if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v); } catch (e) { }
+    var y = window.scrollY, el = $('#view');
+    if (v === 'paper') viewPaper(el); else if (v === 'settings') viewSettings(el); else if (v === 'account') viewAccount(el); else viewReport(el);
+    if (keep) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  }
+  function load() {
+    var ym = S.month; S.rows = null; if (S.view === 'report' || S.view === 'paper') go(S.view, true);
+    return authed('list', ym).then(function (r) { if (ym !== S.month) return; S.rows = r.rows; S.months = r.months; if (S.months.indexOf(S.month) < 0) S.months.unshift(S.month); if (S.view === 'report' || S.view === 'paper') go(S.view, true); }, function (e) { toast(e.message, true); });
+  }
+  function monthSel(id) { return '<select class="i" id="' + id + '" aria-label="เดือน">' + S.months.map(function (m) { return '<option value="' + m + '"' + (m === S.month ? ' selected' : '') + '>' + monthLabel(m) + '</option>'; }).join('') + '</select>'; }
+
+  // ---------- report ----------
+  function viewReport(el) {
+    if (!S.rows) { el.innerHTML = '<div class="panel sk"><i></i><i></i><i></i><i></i></div>'; return; }
+    var all = S.rows, rows = all.filter(function (r) { return (!S.who || r.staff === S.who) && (!S.st || r.status === S.st); }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+    var pend = all.filter(function (r) { return r.status === 'pending'; }).length, appr = all.filter(function (r) { return r.status === 'approved'; }).reduce(function (a, r) { return a + r.minutes; }, 0);
+    var selIds = rows.filter(function (r) { return r.status === 'pending' && S.sel[r.id]; }).map(function (r) { return r.id; });
+    var maxM = +S.cfg.maxMinutes || 240, hoursOpts = []; for (var m = 30; m <= maxM; m += 30) hoursOpts.push(m);
+    el.innerHTML = '<div class="head"><div><h1>OT แผนก Lab · ' + monthLabel(S.month) + '</h1><div class="small muted">อนุมัติแล้ว ' + hrsText(appr) + ' · รอตรวจ ' + pend + ' รายการ</div></div>' +
+      '<div class="bar">' + monthSel('rM') + '<div class="seg" id="rSt">' + [['', 'ทั้งหมด'], ['pending', 'รอตรวจ ' + pend], ['approved', 'อนุมัติ'], ['rejected', 'ไม่อนุมัติ']].map(function (s) { return '<button type="button" data-s="' + s[0] + '"' + (S.st === s[0] ? ' class="on"' : '') + '>' + s[1] + '</button>'; }).join('') + '</div><button class="btn sm" type="button" id="rRe">รีเฟรช</button></div></div>' +
+      '<div class="staff">' + S.cfg.staff.map(function (s) {
+        var mine = all.filter(function (r) { return r.staff === s.nick; }), ap = mine.filter(function (r) { return r.status === 'approved'; }).reduce(function (a, r) { return a + r.minutes; }, 0), pd = mine.filter(function (r) { return r.status === 'pending'; }).length;
+        return '<button type="button" class="sc' + (S.who === s.nick ? ' on' : '') + '" data-who="' + esc(s.nick) + '"><span class="nm">' + esc(s.nick) + '</span><span class="fn">' + esc(s.name) + '</span><span class="v">' + hrs(ap) + '<small>ชม.</small></span><span class="pd">' + (pd ? 'รอตรวจ ' + pd + ' รายการ' : '') + '</span></button>';
+      }).join('') + '</div>' +
+      '<section class="panel"><div class="bar" style="justify-content:space-between;margin-bottom:10px"><div class="bar"><b>' + (S.who ? esc(S.who) : 'ทุกคน') + '</b><span class="small muted">' + rows.length + ' รายการ · ' + hrsText(rows.filter(function (r) { return r.status !== 'rejected'; }).reduce(function (a, r) { return a + r.minutes; }, 0)) + '</span>' + (S.who ? '<button class="btn sm ghost" type="button" id="clrWho">ดูทุกคน</button>' : '') + '</div>' +
+      '<div class="bar"><button class="btn sm" type="button" id="selAllB">เลือกรอตรวจทั้งหมด</button><button class="btn sm good" type="button" id="bulk"' + (selIds.length ? '' : ' disabled') + '>อนุมัติที่เลือก (' + selIds.length + ')</button><button class="btn sm" type="button" id="toPaper">ใบสรุป A4</button></div></div>' +
+      (rows.length ? '<div class="tblw"><table class="t"><thead><tr><th><input type="checkbox" id="selAll" aria-label="เลือกรายการรอตรวจทั้งหมด"></th><th>ว/ด/ป</th><th>เวลา</th><th>ชื่อสัตว์ · OPD · หมอ</th><th>รายการตรวจ</th><th style="text-align:right">ชม.</th><th>ผู้ปฏิบัติ</th><th>สถานะ</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr' + (r.status === 'pending' ? ' class="pend"' : '') + '><td>' + (r.status === 'pending' ? '<input type="checkbox" data-sel="' + esc(r.id) + '"' + (S.sel[r.id] ? ' checked' : '') + ' aria-label="เลือก ' + esc(r.id) + '">' : '') + '</td><td class="num" data-l="วันที่">' + dmy(r.date) + ' <span class="tm-m">' + tdot(r.time) + ' น.</span><div class="mono muted" style="font-size:.72rem">' + esc(r.id) + '</div></td><td class="num hide-m">' + tdot(r.time) + '</td>' +
+          '<td class="an">' + r.animals.map(function (a) { return '<div><b>' + esc(a.pet) + '</b> <span class="mono muted">' + esc(a.opd) + '</span> <span class="muted">· ' + esc(a.dr) + '</span></div>'; }).join('') + '</td><td data-l="ตรวจ">' + esc(r.tests) + '</td>' +
+          '<td class="n" data-l="ชั่วโมง"><span class="edit-h">' + hrs(r.minutes) + (r.status === 'pending' ? ' <button class="btn sm ghost" type="button" data-hm="' + esc(r.id) + '" aria-label="แก้ชั่วโมง ' + esc(r.id) + '">แก้</button>' : '') + '</span></td><td data-l="ผู้ปฏิบัติ">' + esc(r.staff) + '</td>' +
+          '<td>' + pill(r.status) + (r.status !== 'pending' ? '<div class="small muted">' + esc(r.reviewer) + '</div>' : '') + '</td><td class="small"' + (r.note || r.reason ? ' data-l="หมายเหตุ"' : '') + '>' + esc(r.note) + (r.reason ? '<div style="color:var(--bad)">เหตุผล: ' + esc(r.reason) + '</div>' : '') + '</td>' +
+          '<td class="act">' + (r.status === 'pending' ? '<button class="btn sm good" type="button" data-ok="' + esc(r.id) + '">อนุมัติ</button> <button class="btn sm dng" type="button" data-no="' + esc(r.id) + '">ไม่อนุมัติ</button>' : '<button class="btn sm ghost" type="button" data-undo="' + esc(r.id) + '">ย้อนเป็นรอตรวจ</button>') +
+          (S.user.role === 'admin' ? ' <button class="btn sm ghost" type="button" data-del="' + esc(r.id) + '">ลบ</button>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<div class="empty">ไม่มีรายการในตัวกรองนี้</div>') + '</section>';
+    $('#rM').onchange = function () { S.month = this.value; S.sel = {}; load(); };
+    $('#rRe').onclick = function () { load(); };
+    $$('#rSt button').forEach(function (b) { b.onclick = function () { S.st = b.dataset.s; go('report', true); }; });
+    $$('[data-who]').forEach(function (b) { b.onclick = function () { S.who = S.who === b.dataset.who ? '' : b.dataset.who; go('report', true); }; });
+    if ($('#clrWho')) $('#clrWho').onclick = function () { S.who = ''; go('report', true); };
+    $('#toPaper').onclick = function () { go('paper'); };
+    $$('[data-sel]').forEach(function (c) { c.onchange = function () { S.sel[c.dataset.sel] = c.checked; go('report', true); }; });
+    if ($('#selAll')) { var pe = rows.filter(function (r) { return r.status === 'pending'; }); $('#selAll').checked = pe.length > 0 && pe.every(function (r) { return S.sel[r.id]; }); $('#selAll').onchange = function () { var on = this.checked; pe.forEach(function (r) { S.sel[r.id] = on; }); go('report', true); }; }
+    $('#selAllB').hidden = !rows.some(function (r) { return r.status === 'pending'; });
+    $('#selAllB').onclick = function () { var pe2 = rows.filter(function (r) { return r.status === 'pending'; }), on = !pe2.every(function (r) { return S.sel[r.id]; }); pe2.forEach(function (r) { S.sel[r.id] = on; }); go('report', true); };
+    function apply(list) { list.forEach(function (n) { S.rows = S.rows.map(function (r) { return r.id === n.id ? n : r; }); delete S.sel[n.id]; }); go('report', true); }
+    function review(ids, st, reason, btn, msg) { return busy(btn, authed('review', ids, st, reason || '')).then(function (r) { apply(r); if (msg) toast(msg); }); }
+    $('#bulk').onclick = function (e) { review(selIds, 'approved', '', e.currentTarget, 'อนุมัติ ' + selIds.length + ' รายการแล้ว'); };
+    $$('[data-ok]').forEach(function (b) { b.onclick = function () { review([b.dataset.ok], 'approved', '', b, 'อนุมัติแล้ว'); }; });
+    $$('[data-undo]').forEach(function (b) { b.onclick = function () { review([b.dataset.undo], 'pending', '', b); }; });
+    $$('[data-no]').forEach(function (b) { b.onclick = function () {
+      var id = b.dataset.no, m = modal('<h2>ไม่อนุมัติ ' + esc(id) + '</h2><label class="f" for="rsn"><span>เหตุผล <span class="hint">(พนักงานจะเห็น)</span></span></label><textarea class="i" id="rsn" rows="3" placeholder="เช่น ซ้ำกับรายการก่อนหน้า, ชั่วโมงไม่ตรงกับงาน"></textarea><div class="bar"><button class="btn dng" type="button" id="rOk">ยืนยันไม่อนุมัติ</button><button class="btn ghost" type="button" data-close>ยกเลิก</button></div>');
+      $('#rsn', m).focus();
+      $('#rOk', m).onclick = function (e) { var t = $('#rsn', m).value.trim(); if (!t) { $('#rsn', m).focus(); return; } review([id], 'rejected', t, e.currentTarget, 'บันทึกไม่อนุมัติแล้ว').then(function () { m.remove(); }); };
+    }; });
+    $$('[data-hm]').forEach(function (b) { b.onclick = function () {
+      var r = S.rows.filter(function (x) { return x.id === b.dataset.hm; })[0], m = modal('<h2>แก้จำนวนชั่วโมง ' + esc(r.id) + '</h2><div class="small muted">' + esc(r.staff) + ' · ' + dmy(r.date) + ' ' + tdot(r.time) + ' น. · ตอนนี้ ' + hrs(r.minutes) + ' ชม.</div><select class="i" id="hmS" aria-label="จำนวนชั่วโมงใหม่">' + hoursOpts.map(function (x) { return '<option value="' + x + '"' + (x === r.minutes ? ' selected' : '') + '>' + hrs(x) + ' ชม.</option>'; }).join('') + '</select><div class="hint">ระบบจะบันทึกการแก้ไว้ในหมายเหตุ</div><div class="bar"><button class="btn pri" type="button" id="hmOk">บันทึก</button><button class="btn ghost" type="button" data-close>ยกเลิก</button></div>');
+      $('#hmOk', m).onclick = function (e) { busy(e.currentTarget, authed('setMinutes', r.id, +$('#hmS', m).value)).then(function (n) { m.remove(); apply([n]); toast('แก้ชั่วโมงแล้ว'); }); };
+    }; });
+    $$('[data-del]').forEach(function (b) { b.onclick = function () {
+      if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'กดอีกครั้งเพื่อลบ'; return; }
+      busy(b, authed('remove', b.dataset.del)).then(function () { S.rows = S.rows.filter(function (r) { return r.id !== b.dataset.del; }); go('report', true); toast('ลบรายการแล้ว'); });
+    }; });
+  }
+
+  // ---------- A4 ----------
+  function viewPaper(el) {
+    if (!S.rows) { el.innerHTML = '<div class="panel sk"><i></i><i></i><i></i></div>'; return; }
+    var rows = S.rows.filter(function (r) { return r.status !== 'rejected' && (!S.who || r.staff === S.who); }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+    var tot = rows.filter(function (r) { return r.status === 'approved'; }).reduce(function (a, r) { return a + r.minutes; }, 0), pend = rows.filter(function (r) { return r.status === 'pending'; }).length;
+    var per = S.cfg.staff.map(function (s) { var m = rows.filter(function (r) { return r.staff === s.nick && r.status === 'approved'; }).reduce(function (a, r) { return a + r.minutes; }, 0); return m ? s.nick + ' ' + hrs(m) + ' ชม.' : ''; }).filter(Boolean).join(' · ');
+    el.innerHTML = '<div class="head"><div><h1>ใบสรุป OT · ' + monthLabel(S.month) + '</h1><div class="small muted">แบบเดียวกับตารางบันทึกเดิม · ไม่รวมรายการที่ไม่อนุมัติ' + (pend ? ' · <b style="color:var(--warn)">ยังมีรอตรวจ ' + pend + ' รายการ</b>' : '') + '</div></div>' +
+      '<div class="bar">' + monthSel('pM') + '<select class="i" id="pW" aria-label="พนักงาน"><option value="">ทุกคน</option>' + S.cfg.staff.map(function (s) { return '<option value="' + esc(s.nick) + '"' + (S.who === s.nick ? ' selected' : '') + '>' + esc(s.nick) + '</option>'; }).join('') + '</select><button class="btn pri" type="button" id="pPrint">พิมพ์ / บันทึก PDF</button></div></div>' +
+      '<div class="paper-wrap"><div class="paper"><h2>ตารางบันทึกการทำงานนอกเวลา (OT) ' + esc(S.cfg.dept) + '</h2><div class="sub">เดือน' + monthLabel(S.month) + (S.who ? ' · ' + esc(staffName(S.who)) + ' (' + esc(S.who) + ')' : '') + '</div>' +
+      '<table><thead><tr><th style="width:62px">ว/ด/ป</th><th style="width:50px">เวลา</th><th>ชื่อสัตว์</th><th style="width:108px">OPD NO.</th><th style="width:96px">หมอ</th><th>รายการตรวจ</th><th style="width:60px">จำนวน<br>ชั่วโมง</th><th style="width:70px">ผู้ปฏิบัติ</th><th style="width:96px">ผู้ตรวจสอบ</th><th style="width:120px">หมายเหตุ</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var n = r.animals.length || 1;
+        return (r.animals.length ? r.animals : [{}]).map(function (a, i) {
+          return '<tr>' + (i === 0 ? '<td class="c" rowspan="' + n + '">' + dmy(r.date) + '</td><td class="c" rowspan="' + n + '">' + tdot(r.time) + '</td>' : '') + '<td>' + esc(a.pet) + '</td><td>' + esc(a.opd) + '</td><td>' + esc(a.dr) + '</td>' +
+            (i === 0 ? '<td rowspan="' + n + '">' + esc(r.tests) + '</td><td class="c" rowspan="' + n + '">' + hrs(r.minutes) + '</td><td class="c" rowspan="' + n + '">' + esc(r.staff) + '</td><td class="c" rowspan="' + n + '">' + (r.status === 'approved' ? '✓ ' + esc(r.reviewer) + '<br>' + dmy(r.reviewedAt) : 'รอตรวจ') + '</td><td rowspan="' + n + '">' + esc(r.note) + '</td>' : '') + '</tr>';
+        }).join('');
+      }).join('') + (rows.length ? '' : '<tr><td colspan="10" class="c" style="color:#666">ไม่มีรายการ</td></tr>') +
+      '</tbody><tfoot><tr><td colspan="6" style="text-align:right">รวมชั่วโมงที่อนุมัติ</td><td class="c">' + hrs(tot) + '</td><td colspan="3">' + esc(per) + '</td></tr></tfoot></table>' +
+      '<div class="sign"><div><span>&nbsp;</span><br>ผู้ปฏิบัติ / ผู้จัดทำ</div><div><span>&nbsp;</span><br>' + esc(S.cfg.headTitle) + ' · ผู้ตรวจสอบ</div></div></div></div>';
+    $('#pM').onchange = function () { S.month = this.value; load(); };
+    $('#pW').onchange = function () { S.who = this.value; go('paper', true); };
+    $('#pPrint').onclick = function () { window.print(); };
+  }
+
+  // ---------- settings ----------
+  function viewSettings(el) {
+    el.innerHTML = '<div class="panel sk"><i></i><i></i><i></i></div>';
+    Promise.all([authed('getSettings'), authed('listUsers')]).then(function (r) { drawSettings(el, r[0], r[1]); }, function (e) { el.innerHTML = '<div class="panel err">' + esc(e.message) + '</div>'; });
+  }
+  function drawSettings(el, s, users) {
+    var base = (s.appUrl || location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '')); if (!/\/$/.test(base)) base += '/';
+    el.innerHTML = '<div class="head"><h1>ตั้งค่า</h1></div>' +
+      '<section class="panel stack"><h2>QR สำหรับพนักงาน</h2><div class="qrbox"><div class="qr" id="qr"></div><div class="stack" style="gap:8px;min-width:0"><b>ติดที่ห้อง Lab</b><span class="mono" style="overflow-wrap:anywhere">' + esc(base) + '</span><div class="bar"><a class="btn sm" href="' + esc(base) + '" target="_blank" rel="noopener">เปิดหน้าพนักงาน</a></div><span class="hint">คลิกขวาที่ QR แล้วบันทึกรูป เพื่อนำไปทำป้าย</span></div></div></section>' +
+      '<section class="panel stack"><h2>รายชื่อ</h2><div class="grid2">' +
+      '<label class="f"><span>พนักงาน <span class="hint">บรรทัดละคน: ชื่อเล่น=ชื่อ-นามสกุล</span></span><textarea class="i" id="sStaff" rows="7">' + esc(s.staff.map(function (x) { return x.nick + '=' + x.name; }).join('\n')) + '</textarea></label>' +
+      '<label class="f"><span>แพทย์ <span class="hint">บรรทัดละคน</span></span><textarea class="i" id="sDoc" rows="7">' + esc(s.doctors.join('\n')) + '</textarea></label>' +
+      '<label class="f"><span>รายการตรวจ <span class="hint">บรรทัดละรายการ</span></span><textarea class="i" id="sTest" rows="6">' + esc(s.tests.join('\n')) + '</textarea></label>' +
+      '<div class="stack"><label class="f"><span>ชั่วโมงสูงสุดต่อรายการ</span><select class="i" id="sMax">' + [120, 180, 240, 300, 360, 480].map(function (m) { return '<option value="' + m + '"' + (+s.maxMinutes === m ? ' selected' : '') + '>' + hrs(m) + ' ชม.</option>'; }).join('') + '</select></label>' +
+      '<label class="f"><span>ชื่อผู้ตรวจสอบท้ายใบสรุป</span><input class="i" id="sHead" value="' + esc(s.headTitle) + '"></label>' +
+      '<label class="f"><span>ลิงก์หน้าพนักงาน <span class="hint">เช่น https://larepong-create.github.io/labot/</span></span><input class="i" id="sUrl" value="' + esc(s.appUrl || '') + '"></label></div></div>' +
+      '<div class="bar"><button class="btn pri" type="button" id="sSave">บันทึกการตั้งค่า</button>' + (!LIVE ? '<button class="btn dng" type="button" id="sReset">รีเซ็ตข้อมูลตัวอย่าง</button>' : '') + '</div></section>' +
+      '<section class="panel"><div class="bar" style="justify-content:space-between;margin-bottom:8px"><h2>ผู้ใช้ที่ตรวจสอบได้</h2><button class="btn sm pri" type="button" id="uAdd">เพิ่มผู้ใช้</button></div><div class="tblw"><table class="u"><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อ</th><th>บทบาท</th><th>สถานะ</th><th></th></tr></thead><tbody>' + users.map(function (u, i) {
+        return '<tr><td class="mono">' + esc(u.username) + '</td><td>' + esc(u.name) + '</td><td>' + (u.role === 'admin' ? 'ผู้ดูแลระบบ' : 'หัวหน้า (ผู้ตรวจสอบ)') + '</td><td>' + (u.active ? 'ใช้งาน' : '<span class="muted">ปิด</span>') + '</td><td><button class="btn sm" type="button" data-u="' + i + '">แก้ไข</button></td></tr>';
+      }).join('') + '</tbody></table></div><div class="hint" style="margin-top:8px">ผู้ดูแลระบบแก้ตั้งค่าและผู้ใช้ได้ · หัวหน้าอนุมัติและพิมพ์ใบสรุปได้</div></section>';
+    function drawQr() { var bx = $('#qr', el); if (!bx) return; bx.innerHTML = ''; try { new window.QRCode(bx, { text: base, width: 340, height: 340, colorDark: '#5a1633', colorLight: '#ffffff', correctLevel: window.QRCode.CorrectLevel.M }); } catch (e) { bx.textContent = 'สร้าง QR ไม่ได้'; } }
+    if (window.QRCode) drawQr(); else { var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; sc.onload = drawQr; sc.onerror = function () { $('#qr', el).textContent = 'โหลดตัวสร้าง QR ไม่ได้'; }; document.head.appendChild(sc); }
+    function lines(id) { return $(id, el).value.split('\n').map(function (x) { return x.trim(); }).filter(String); }
+    $('#sSave', el).onclick = function (e) {
+      var p = { staff: lines('#sStaff').map(function (l) { var k = l.split('='); return { nick: k[0].trim(), name: (k[1] || k[0]).trim() }; }), doctors: lines('#sDoc'), tests: lines('#sTest'), maxMinutes: +$('#sMax', el).value, headTitle: $('#sHead', el).value.trim(), appUrl: $('#sUrl', el).value.trim() };
+      busy(e.currentTarget, authed('saveSettings', p)).then(function () { toast('บันทึกการตั้งค่าแล้ว'); return call('bootstrap', S.token); }).then(function (b) { S.cfg = b.config; viewSettings(el); });
+    };
+    if ($('#sReset', el)) $('#sReset', el).onclick = function () { Demo._reset(); toast('รีเซ็ตแล้ว'); load(); };
+    $('#uAdd', el).onclick = function () { editUser(null); };
+    $$('[data-u]', el).forEach(function (b) { b.onclick = function () { editUser(users[+b.dataset.u]); }; });
+    function editUser(u) {
+      var n = !u; u = u || { username: '', name: '', role: 'head', active: true };
+      var m = modal('<h2>' + (n ? 'เพิ่มผู้ใช้' : 'แก้ไขผู้ใช้ ' + esc(u.username)) + '</h2><form class="stack" id="uF"><label class="f"><span>ชื่อผู้ใช้</span><input class="i mono" id="uU" value="' + esc(u.username) + '"' + (n ? '' : ' readonly') + ' autocapitalize="off"></label><label class="f"><span>ชื่อที่แสดง (ขึ้นในช่องผู้ตรวจสอบ)</span><input class="i" id="uN" value="' + esc(u.name) + '"></label>' +
+        '<label class="f"><span>บทบาท</span><select class="i" id="uR"><option value="head"' + (u.role === 'head' ? ' selected' : '') + '>หัวหน้า (ผู้ตรวจสอบ)</option><option value="admin"' + (u.role === 'admin' ? ' selected' : '') + '>ผู้ดูแลระบบ</option></select></label>' +
+        '<label class="f"><span>' + (n ? 'รหัสผ่าน' : 'รหัสผ่านใหม่ (เว้นว่าง = ไม่เปลี่ยน)') + '</span><input class="i" id="uP" type="password" autocomplete="new-password"></label><label class="check"><input type="checkbox" id="uA"' + (u.active ? ' checked' : '') + '> เปิดใช้งาน</label>' +
+        '<div class="bar"><button class="btn pri" type="submit">บันทึก</button><button class="btn ghost" type="button" data-close>ยกเลิก</button></div></form>');
+      $('#uF', m).onsubmit = function (e) { e.preventDefault(); busy($('[type=submit]', m), authed('saveUser', { username: $('#uU', m).value, name: $('#uN', m).value, role: $('#uR', m).value, password: $('#uP', m).value, active: $('#uA', m).checked })).then(function () { m.remove(); toast('บันทึกผู้ใช้แล้ว'); viewSettings(el); }); };
+    }
+  }
+
+  // ---------- account ----------
+  function viewAccount(el) {
+    el.innerHTML = '<div class="head"><h1>บัญชีของฉัน</h1></div><section class="panel stack" style="max-width:480px"><div><b>' + esc(S.user.name) + '</b><div class="small muted">' + esc(S.user.username) + ' · ' + (S.user.role === 'admin' ? 'ผู้ดูแลระบบ' : 'หัวหน้า (ผู้ตรวจสอบ)') + '</div></div>' +
+      '<form class="stack" id="pwf"><label class="f"><span>รหัสผ่านเดิม</span><input class="i" type="password" id="pw0" autocomplete="current-password"></label><label class="f"><span>รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)</span><input class="i" type="password" id="pw1" autocomplete="new-password"></label><div class="bar"><button class="btn pri" type="submit">เปลี่ยนรหัสผ่าน</button><button class="btn dng" type="button" id="out">ออกจากระบบ</button></div></form></section>';
+    $('#pwf', el).onsubmit = function (e) { e.preventDefault(); busy($('[type=submit]', el), authed('changePassword', $('#pw0', el).value, $('#pw1', el).value)).then(function () { toast('เปลี่ยนรหัสผ่านแล้ว'); $('#pw0', el).value = ''; $('#pw1', el).value = ''; }); };
+    $('#out', el).onclick = function () { logout(); };
+  }
+
+  window.addEventListener('hashchange', function () { var v = location.hash.slice(1); if (S.user && /^(report|paper|settings|account)$/.test(v) && v !== S.view) go(v); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && S.user && S.view === 'report' && !document.querySelector('.modal')) load(); });
+  window.addEventListener('unhandledrejection', function (e) { e.preventDefault(); });
+  var saved = store('labot_token');
+  if (saved) { S.token = saved; start(); } else viewLogin('');
+})();
+</script>
+
+</html>

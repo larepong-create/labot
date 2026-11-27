@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<title>OT แผนก Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#ff8fbb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+
+/* Bright-pink Lab OT tool. Staff phone form · head review report · A4 monthly sheet in the paper form's own columns.
+   Pending = amber, approved = green, rejected = red; nothing else is coloured. */
+:root {
+  --bg: #fff5f9; --surface: #ffffff; --sunk: #fff8fb; --ink: #3a1426; --muted: #8a6375; --line: #f6d9e6;
+  --accent: #e0457f; --accent-deep: #b42a62; --accent-soft: #ffe3ef; --accent-line: #f7b3cf; --accent-ink: #ffffff;
+  --good: #1f8a55; --good-soft: #dcf2e5; --warn: #a86400; --warn-soft: #fff1d6; --bad: #c4302b; --bad-soft: #fde3e1;
+  --shadow: 0 1px 2px rgba(120, 20, 60, .05), 0 8px 26px rgba(120, 20, 60, .09);
+  --paper: #ffffff; --paper-ink: #1b1b1b; --paper-line: #8f8f8f; --paper-fill: #0d3b8f; --paper-head: #9b1c1c;
+  --f-display: "Bai Jamjuree", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Thai", "Sarabun", "Leelawadee UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1a0f15; --surface: #24161e; --sunk: #1f1219; --ink: #f7e8ef; --muted: #c4a3b3; --line: #43283a;
+  --accent: #ff7aa8; --accent-deep: #ffb3cd; --accent-soft: #4a1a31; --accent-line: #823155; --accent-ink: #2b0716;
+  --good: #63c98c; --good-soft: #173323; --warn: #f2b453; --warn-soft: #3b2c10; --bad: #f08378; --bad-soft: #42201d;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #1a0f15; --surface: #24161e; --sunk: #1f1219; --ink: #f7e8ef; --muted: #c4a3b3; --line: #43283a;
+  --accent: #ff7aa8; --accent-deep: #ffb3cd; --accent-soft: #4a1a31; --accent-line: #823155; --accent-ink: #2b0716;
+  --good: #63c98c; --good-soft: #173323; --warn: #f2b453; --warn-soft: #3b2c10; --bad: #f08378; --bad-soft: #42201d;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.3); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.3; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.muted { color: var(--muted); } .small { font-size: .84rem; } .num { font-variant-numeric: tabular-nums; } .mono { font-family: var(--f-mono); font-size: .86em; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.top-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.mk { width: 40px; height: 40px; flex: none; }
+.brand b { font-family: var(--f-display); display: block; line-height: 1.2; }
+.brand span { font-size: .78rem; color: var(--muted); display: block; }
+.grow { flex: 1; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; padding: 3px; background: var(--sunk); gap: 2px; flex-wrap: wrap; }
+.seg button { border: 0; background: none; padding: 6px 12px; border-radius: 9px; cursor: pointer; font-size: .86rem; color: var(--muted); font-weight: 500; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.demo { font-size: .78rem; color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 3px 10px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 22px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 16px; }
+
+.i { width: 100%; border: 1px solid var(--line); background: var(--sunk); border-radius: 12px; padding: 10px 12px; font-size: 1rem; min-width: 0; }
+textarea.i { resize: vertical; min-height: 64px; }
+.i:focus { outline: none; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
+.lbl { font-weight: 600; font-size: .92rem; display: block; margin-bottom: 6px; }
+.lbl em { font-style: normal; color: var(--bad); }
+.lbl small { font-weight: 400; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: .92rem; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-deep); font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--accent-line); background: var(--surface); color: var(--accent-deep); border-radius: 12px; padding: 9px 16px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.good { background: var(--good); border-color: var(--good); color: #fff; }
+.btn.dng { color: var(--bad); border-color: var(--bad-soft); }
+.btn.sm { padding: 4px 11px; font-size: .84rem; border-radius: 10px; }
+.btn.ghost { border-color: transparent; background: none; color: var(--muted); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.err { color: var(--bad); font-size: .9rem; }
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 1px 10px; font-size: .76rem; font-weight: 600; white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.p-pending { background: var(--warn-soft); color: var(--warn); }
+.p-approved { background: var(--good-soft); color: var(--good); }
+.p-rejected { background: var(--bad-soft); color: var(--bad); }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 12px; font-size: .9rem; z-index: 20; }
+
+/* staff form */
+.phone { max-width: 470px; width: 100%; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; }
+@media (max-width: 520px) { .cwrap { padding: 0 !important; } .phone { border-radius: 0; border: 0; box-shadow: none; } }
+.chead { background: linear-gradient(135deg, #ff7fb0, #d9367a); color: #fff; padding: 16px 18px; display: flex; gap: 12px; align-items: center; }
+.chead .mk { width: 46px; height: 46px; border-radius: 13px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.chead b { font-family: var(--f-display); font-size: 1.08rem; display: block; line-height: 1.3; }
+.chead span { font-size: .82rem; opacity: .92; display: block; }
+.cbody { padding: 18px; display: grid; gap: 16px; }
+.animal { border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 10px; background: var(--sunk); position: relative; }
+.animal .n { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.animal .rm { position: absolute; right: 8px; top: 6px; }
+.animal .grid3 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px; }
+.animal .i { background: var(--surface); }
+.hrs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.tm { display: flex; align-items: center; gap: 6px; }
+.tm .i { padding-inline: 8px; text-align: center; }
+.tm b { font-size: 1.2rem; }
+.hrs .chip { padding: 8px 0; text-align: center; border-radius: 12px; }
+.cfoot { padding: 0 18px 20px; display: grid; gap: 10px; }
+.cfoot .btn { padding-block: 13px; font-size: 1rem; }
+.mine { display: grid; gap: 8px; }
+.mine .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: .9rem; }
+.okbox { display: grid; gap: 10px; justify-items: center; text-align: center; padding-block: 6px; }
+.okbox .ic { width: 62px; height: 62px; border-radius: 50%; background: var(--good-soft); color: var(--good); display: grid; place-items: center; }
+
+/* head report */
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.head h1 { font-size: 1.5rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+.staff { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 960px) { .staff { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .staff { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sc { border: 1px solid var(--line); background: var(--surface); border-radius: 16px; padding: 12px 14px; text-align: left; cursor: pointer; display: grid; gap: 2px; box-shadow: var(--shadow); }
+.sc.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.sc .nm { font-weight: 600; }
+.sc .fn { font-size: .76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc .v { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sc .v small { font-size: .8rem; font-weight: 500; color: var(--muted); margin-left: 3px; }
+.sc .pd { font-size: .78rem; color: var(--warn); font-weight: 600; min-height: 1.2em; }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bar .i { width: auto; padding: 7px 10px; font-size: .9rem; }
+.tblw { overflow-x: auto; }
+table.t { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 880px; }
+table.t th, table.t td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.t th { color: var(--muted); font-weight: 500; font-size: .78rem; white-space: nowrap; }
+table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.t tr.pend { background: color-mix(in srgb, var(--warn-soft) 45%, transparent); }
+table.t .an div + div { margin-top: 3px; }
+table.t .act { white-space: nowrap; }
+table.t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); }
+.empty { padding: 26px; text-align: center; color: var(--muted); }
+.modal { position: fixed; inset: 0; background: rgba(40, 5, 20, .45); z-index: 30; display: grid; place-items: center; padding: 16px; }
+.mbox { background: var(--surface); border-radius: 16px; padding: 20px; width: min(440px, 100%); display: grid; gap: 12px; }
+
+/* A4 */
+.paper-wrap { overflow-x: auto; padding-bottom: 8px; }
+.paper { width: 1123px; margin: 0 auto; background: var(--paper); color: var(--paper-ink); padding: 34px 40px; box-shadow: var(--shadow); font: 12.5px/1.5 var(--f-body); }
+.paper h2 { text-align: center; color: var(--paper-head); font-size: 18px; margin-bottom: 4px; }
+.paper .sub { text-align: center; margin-bottom: 12px; font-size: 13px; }
+.paper table { width: 100%; border-collapse: collapse; }
+.paper th, .paper td { border: 1px solid var(--paper-ink); padding: 4px 6px; vertical-align: top; }
+.paper th { font-weight: 700; text-align: center; background: #f3f3f3; }
+.paper td { color: var(--paper-fill); }
+.paper td.c { text-align: center; }
+.paper tfoot td { color: var(--paper-ink); font-weight: 700; }
+.paper .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; text-align: center; }
+.paper .sign div span { display: inline-block; min-width: 220px; border-bottom: 1px dotted var(--paper-line); margin-bottom: 4px; }
+
+[hidden] { display: none !important; }
+.sk i { display: block; height: 14px; border-radius: 6px; background: var(--sunk); margin: 10px 0; }
+.toast.bad { background: var(--bad); color: #fff; }
+
+.page { padding-block: 24px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 520px) { .page { padding: 0; } .phone { min-height: 100vh; } .cbody, .cfoot { padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); } .cfoot { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); } }
+.mine .row .r { font-size: .8rem; color: var(--bad); }
+</style>
+
+<div class="page"><div class="phone" id="card"><div class="cbody sk"><i></i><i></i><i></i><i></i></div></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = window.APP_API_URL ? String(window.APP_API_URL) : '';
+  var LIVE = !!API;
+  var MARK = '<defs><linearGradient id="otBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6e7"/><stop offset=".55" stop-color="#ffa8cb"/><stop offset="1" stop-color="#ff86b4"/></linearGradient><radialGradient id="otGl" cx=".3" cy=".12" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="otLq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff86b0"/><stop offset="1" stop-color="#ec3f80"/></linearGradient><linearGradient id="otCk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb21f"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="url(#otBg)"/><rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="url(#otGl)"/><rect x="2" y="2" width="44" height="44" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/><path d="M9 11l1 2.2 2.2 1-2.2 1L9 17.4l-1-2.2-2.2-1 2.2-1z" fill="#fff"/><circle cx="39" cy="10" r="1.6" fill="#fff" opacity=".85"/><g transform="rotate(-12 21 25)"><rect x="12.5" y="6.5" width="17" height="5" rx="2.5" fill="#ffffff" stroke="#f07aa8" stroke-width="1"/><path d="M14.5 11.5h13v20a6.5 6.5 0 0 1-13 0z" fill="#ffffff" stroke="#f07aa8" stroke-width="1"/><path d="M14.5 20.5h13v11a6.5 6.5 0 0 1-13 0z" fill="url(#otLq)"/><circle cx="18.4" cy="25.6" r="1.5" fill="#5a1633"/><circle cx="23.6" cy="25.6" r="1.5" fill="#5a1633"/><circle cx="18.9" cy="25.1" r=".5" fill="#fff"/><circle cx="24.1" cy="25.1" r=".5" fill="#fff"/><path d="M19.6 28.4q1.4 1.3 2.8 0" stroke="#5a1633" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="16.6" cy="28.6" rx="1.6" ry="1" fill="#fff" opacity=".55"/><ellipse cx="25.4" cy="28.6" rx="1.6" ry="1" fill="#fff" opacity=".55"/><path d="M17 14v4" stroke="#ffd1e3" stroke-width="1.6" stroke-linecap="round"/></g><circle cx="35" cy="34.5" r="8.6" fill="url(#otCk)" stroke="#fff" stroke-width="2.2"/><path d="M35 29.8v4.9l3.2 2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  function mk() { return '<svg class="mk" viewBox="0 0 48 48" aria-hidden="true">' + MARK + '</svg>'; }
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function range(n) { return Array.from({ length: n }, function (_, i) { return i; }); }
+  var MS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  function thLong(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? (+m[3]) + ' ' + MS[+m[2] - 1] + ' ' + (+m[1] + 543) : ''; }
+  function dmy(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? (+m[3]) + '/' + (+m[2]) + '/' + String(+m[1] + 543).slice(2) : ''; }
+  function tdot(t) { return String(t || '').replace(':', '.'); }
+  function bkk() { return new Date(Date.now() + 7 * 3600000); }
+  function today() { var d = bkk(); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function nowTime() { var d = bkk(); return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); }
+  function hrs(min) { var h = Math.floor(min / 60), m = min % 60; return h + (m ? '.' + pad(m) : ''); }
+  function hrsText(min) { var h = Math.floor(min / 60), m = min % 60; return ((h ? h + ' ชม.' : '') + (m ? (h ? ' ' : '') + m + ' นาที' : '')) || '0'; }
+  function pill(s) { return '<span class="pill p-' + s + '">' + { pending: 'รอตรวจ', approved: 'อนุมัติ', rejected: 'ไม่อนุมัติ' }[s] + '</span>'; }
+  var client = store('labot_client'); if (!client) { client = 'c' + Math.random().toString(36).slice(2, 12); store('labot_client', client); }
+
+  // ---------- โหมดตัวอย่าง: ทำงานในเบราว์เซอร์เมื่อยังไม่ได้ใส่ลิงก์ Apps Script ----------
+  var Demo = (function () {
+    var KEY = 'labot_demo_v1', db;
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    function nowS() { var t = new Date(Date.now() + 7 * 3600000); return t.getUTCFullYear() + '-' + p2(t.getUTCMonth() + 1) + '-' + p2(t.getUTCDate()) + ' ' + p2(t.getUTCHours()) + ':' + p2(t.getUTCMinutes()) + ':' + p2(t.getUTCSeconds()); }
+    var CFG = {
+      orgName: 'โรงพยาบาลสัตว์เมืองเอก', dept: 'แผนกห้องปฏิบัติการ (LAB)', headTitle: 'อภาภรณ์ ดีอุดม (พี่แอน) หัวหน้าแผนก Lab',
+      staff: [{ nick: 'พี่แอน', name: 'อภาภรณ์ ดีอุดม' }, { nick: 'แก้ม', name: 'ชนิตา สุวรรณ' }, { nick: 'โบ', name: 'ธณัฏฐภร นาราศรี' }, { nick: 'อั๋น', name: 'อรพิน คนคล่อง' }, { nick: 'เอย', name: 'จิราวรรณ ผ่องใส' }],
+      doctors: ['อ.เอก', 'อ.บรุ๊ค', 'อ.คม', 'อ.กาย', 'อ.ใบเตย', 'อ.แต้ว', 'อ.แชมป์', 'อ.มิลค์', 'อ.ฝ้าย', 'อ.การ์ตูน', 'อ.เนย', 'อ.ลูกตาล', 'อ.น้ำหวาน', 'อ.นาว', 'อ.วิว', 'อ.พริ้ง', 'อ.เลนน่อน', 'อ.อร', 'อ.จูแอม', 'อ.แปม K3', 'อ.กุ๊ก', 'อ.ปาล์ม', 'อ.พลอย', 'อ.พราว'],
+      tests: ['CBC', 'Blood chem', 'ตรวจเลือดด่วน', 'Cross match', 'Electrolyte (K)', 'Blood gas', 'Urinalysis', 'ส่งตรวจ Lab นอก'],
+      maxMinutes: 240, appUrl: ''
+    };
+    function seed() {
+      var ym = nowS().slice(0, 7), out = [], n = 0, names = {}; CFG.staff.forEach(function (s) { names[s.nick] = s.name; });
+      function R(day, time, staff, animals, tests, min, status, note) {
+        n++; var d = ym + '-' + p2(Math.min(day, +nowS().slice(8, 10)));
+        out.push({ id: 'OT' + String(+ym.slice(0, 4) + 543).slice(2) + ym.slice(5, 7) + '-' + String(n).padStart(3, '0'), createdAt: d + ' ' + time + ':00', date: d, time: time, staff: staff, staffName: names[staff], animals: animals, tests: tests, minutes: min, note: note || '', status: status, reviewer: status === 'pending' ? '' : 'พี่แอน', reviewedAt: status === 'pending' ? '' : d + ' 09:00:00', reason: status === 'rejected' ? 'ทำต่อจากรายการก่อนหน้า นับรวมแล้ว' : '' });
+      }
+      R(2, '19:48', 'แก้ม', [{ pet: 'ทองคำ', opd: 'MA69-1251', dr: 'อ.เอก' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'approved');
+      R(3, '22:06', 'แก้ม', [{ pet: 'ข้าวปุ้น', opd: 'MA69-1255', dr: 'อ.เนย' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'approved');
+      R(5, '20:00', 'อั๋น', [{ pet: 'ร้อยล้าน', opd: 'MA69-347', dr: 'อ.ลูกตาล' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'approved');
+      R(8, '20:37', 'แก้ม', [{ pet: 'มะลิ', opd: 'MA69-1673', dr: 'อ.วิว' }, { pet: 'ส้มโอ', opd: 'MA69-1663', dr: 'อ.ลูกตาล' }], 'ตรวจเลือดด่วน + Blood chem', 90, 'approved');
+      R(10, '23:00', 'เอย', [{ pet: 'ยะลิ', opd: 'MA69-4074', dr: 'อ.มิลค์' }], 'ตรวจเลือดด่วน', 120, 'approved');
+      R(12, '20:18', 'เอย', [{ pet: 'ทุนา', opd: 'MA69-1883', dr: 'อ.วิว' }], 'Cross match + ตรวจเลือดด่วน', 90, 'rejected');
+      R(15, '21:52', 'โบ', [{ pet: 'เบียร์', opd: 'K369-2609', dr: 'อ.บรุ๊ค' }], 'Electrolyte (K) + ตรวจเลือดด่วน', 90, 'approved', 'ส่งจากสาขาคลองสาม');
+      R(18, '20:20', 'อั๋น', [{ pet: 'ขนมปัง', opd: 'MA69-1933', dr: 'อ.ลูกตาล' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'pending');
+      R(22, '19:45', 'แก้ม', [{ pet: 'Believe', opd: 'MA68-3028', dr: 'อ.ลูกตาล' }, { pet: 'ลูมะ', opd: 'K469-1103', dr: 'อ.แปม K3' }, { pet: 'โบจิ', opd: 'K469-822', dr: 'อ.นาว' }], 'CBC + Blood chem', 60, 'pending', '3 ตัวในรอบเดียว');
+      R(24, '20:10', 'พี่แอน', [{ pet: 'Tiger', opd: 'MA67-2210', dr: 'อ.พริ้ง' }], 'ตรวจเลือดด่วน + Cross match', 60, 'pending');
+      return out;
+    }
+    function load() { try { db = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { db = null; } if (!db) db = { rows: seed(), cfg: JSON.parse(JSON.stringify(CFG)), users: [{ username: 'admin', name: 'พี่แอน', role: 'admin', pw: 'admin1234', active: true }] }; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { } }
+    var sess = {};
+    function who(t) { var u = sess[t] || (t === 'demo' ? db.users[0] : null); if (!u) throw new Error('SESSION_EXPIRED'); return u; }
+    function chkMin(m) { m = +m; if (!(m >= 30 && m <= db.cfg.maxMinutes && m % 30 === 0)) throw new Error('จำนวนชั่วโมงไม่ถูกต้อง'); return m; }
+    load();
+    return {
+      config: function () { load(); var c = db.cfg; return { orgName: c.orgName, dept: c.dept, staff: c.staff, doctors: c.doctors, tests: c.tests, maxMinutes: c.maxMinutes, today: nowS().slice(0, 10) }; },
+      submit: function (d) {
+        load(); var st = db.cfg.staff.filter(function (x) { return x.nick === d.staff; })[0]; if (!st) throw new Error('กรุณาเลือกชื่อผู้ปฏิบัติ');
+        if (d.date > nowS().slice(0, 10)) throw new Error('วันที่ต้องไม่เกินวันนี้');
+        var pre = 'OT' + String(+d.date.slice(0, 4) + 543).slice(2) + d.date.slice(5, 7) + '-', n = db.rows.filter(function (r) { return r.id.indexOf(pre) === 0; }).length + 1;
+        var r = { id: pre + String(n).padStart(3, '0'), createdAt: nowS(), date: d.date, time: d.time, staff: st.nick, staffName: st.name, animals: d.animals.map(function (a) { return { pet: a.pet, opd: a.opd.toUpperCase(), dr: a.dr }; }), tests: d.tests.join(' + '), minutes: chkMin(d.minutes), note: d.note || '', status: 'pending', reviewer: '', reviewedAt: '', reason: '' };
+        db.rows.push(r); save(); return r;
+      },
+      mine: function (nick, ym) { load(); return db.rows.filter(function (r) { return !r.deleted && r.staff === nick && r.date.slice(0, 7) === ym; }).map(function (r) { return { id: r.id, date: r.date, time: r.time, pets: r.animals.map(function (a) { return a.pet; }), minutes: r.minutes, status: r.status, reason: r.reason }; }); },
+      login: function (u, p) { load(); var x = db.users.filter(function (y) { return y.username === String(u).trim().toLowerCase() && y.pw === p && y.active !== false; })[0]; if (!x) throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'); var t = 'd' + Math.random().toString(36).slice(2); sess[t] = x; return { token: t, user: { username: x.username, name: x.name, role: x.role } }; },
+      logout: function (t) { delete sess[t]; return true; },
+      bootstrap: function (t) { var u = who(t), c = db.cfg; return { user: { username: u.username, name: u.name, role: u.role }, config: { orgName: c.orgName, dept: c.dept, headTitle: c.headTitle, staff: c.staff, appUrl: c.appUrl, maxMinutes: c.maxMinutes } }; },
+      list: function (t, ym) { who(t); load(); var m = {}; m[nowS().slice(0, 7)] = 1; var rows = db.rows.filter(function (r) { if (r.deleted) return false; m[r.date.slice(0, 7)] = 1; return r.date.slice(0, 7) === ym; }); return { rows: rows, months: Object.keys(m).sort().reverse() }; },
+      review: function (t, ids, status, reason) {
+        var u = who(t); if (status === 'rejected' && !reason) throw new Error('กรุณาระบุเหตุผลที่ไม่อนุมัติ');
+        var out = []; db.rows.forEach(function (r) { if (ids.indexOf(r.id) < 0) return; r.status = status; r.reviewer = status === 'pending' ? '' : u.name; r.reviewedAt = status === 'pending' ? '' : nowS(); r.reason = status === 'rejected' ? reason : ''; out.push(r); }); save(); return out;
+      },
+      setMinutes: function (t, id, m) { var u = who(t), r = db.rows.filter(function (x) { return x.id === id; })[0]; m = chkMin(m); r.note = (r.note ? r.note + ' · ' : '') + 'แก้ชั่วโมงจาก ' + (r.minutes / 60) + ' เป็น ' + (m / 60) + ' โดย ' + u.name; r.minutes = m; save(); return r; },
+      remove: function (t, id) { who(t); db.rows.forEach(function (r) { if (r.id === id) r.deleted = true; }); save(); return true; },
+      changePassword: function (t, o, n) { var u = who(t); if (u.pw !== o) throw new Error('รหัสผ่านเดิมไม่ถูกต้อง'); if (String(n).length < 6) throw new Error('รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัวอักษร'); u.pw = n; save(); return true; },
+      listUsers: function (t) { who(t); return db.users.map(function (u) { return { username: u.username, name: u.name, role: u.role, active: u.active !== false }; }); },
+      saveUser: function (t, x) { who(t); var u = db.users.filter(function (y) { return y.username === x.username; })[0]; if (!u) { if (String(x.password || '').length < 6) throw new Error('ผู้ใช้ใหม่ต้องตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร'); u = { username: x.username }; db.users.push(u); } u.name = x.name; u.role = x.role; u.active = x.active !== false; if (x.password) u.pw = x.password; save(); return true; },
+      getSettings: function (t) { who(t); var s = JSON.parse(JSON.stringify(db.cfg)); s.webAppUrl = ''; return s; },
+      saveSettings: function (t, p) { who(t); Object.keys(p).forEach(function (k) { db.cfg[k] = p[k]; }); save(); return true; },
+      _reset: function () { try { localStorage.removeItem(KEY); } catch (e) { } load(); }
+    };
+  })();
+
+
+  function call(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    if (LIVE) return fetch(API, { method: 'POST', redirect: 'follow', credentials: 'omit', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { if (!r.ok) throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (' + r.status + ')'); return r.json(); }, function () { throw new Error('ไม่มีสัญญาณอินเทอร์เน็ต กรุณาลองใหม่อีกครั้ง'); })
+      .then(function (j) { if (j && j.error) throw new Error(j.error); return j.ok; });
+    return new Promise(function (res, rej) { setTimeout(function () { try { res(JSON.parse(JSON.stringify(Demo[fn].apply(null, args)))); } catch (e) { rej(e); } }, 250); });
+  }
+
+  var C = null, card = $('#card');
+  var S = { f: null, done: null, mine: null };
+  function blank() { var me = store('labot_me') || ''; if (C && !C.staff.some(function (s) { return s.nick === me; })) me = ''; return { staff: me, date: today(), time: nowTime(), animals: [{ pet: '', opd: '', dr: '', drOther: false }], tests: [], testOther: '', minutes: 60, note: '' }; }
+  function staffName(n) { var s = C.staff.filter(function (x) { return x.nick === n; })[0]; return s ? s.name : ''; }
+  function loadMine() {
+    var f = S.f; S.mine = null; if (!f.staff) return;
+    var who = f.staff;
+    call('mine', who, today().slice(0, 7)).then(function (r) { if (S.f.staff === who) { S.mine = r; drawMine(); } }, function () { });
+  }
+  function drawMine() {
+    var box = $('#mine'), hd = $('#mineHd'); if (!box || !S.mine) return;
+    var ok = S.mine.filter(function (r) { return r.status !== 'rejected'; }).reduce(function (a, r) { return a + r.minutes; }, 0);
+    if (hd) hd.textContent = esc(staffName(S.f.staff)) + ' · เดือนนี้ ' + S.mine.length + ' รายการ ' + hrsText(ok);
+    box.innerHTML = S.mine.length ? '<div class="small muted">รายการของฉันเดือนนี้</div>' + S.mine.slice().sort(function (a, b) { return a.date + a.time < b.date + b.time ? 1 : -1; }).slice(0, 6).map(function (r) {
+      return '<div class="row"><span>' + dmy(r.date) + ' ' + tdot(r.time) + ' น. · ' + esc(r.pets.join(', ')) + ' · ' + hrs(r.minutes) + ' ชม.' + (r.reason ? '<div class="r">เหตุผล: ' + esc(r.reason) + '</div>' : '') + '</span>' + pill(r.status) + '</div>';
+    }).join('') : '';
+  }
+  function drField(a, i) {
+    var known = C.doctors.indexOf(a.dr) >= 0, other = (a.dr && !known) || a.drOther;
+    return '<select class="i" data-dr="' + i + '" aria-label="หมอของตัวที่ ' + (i + 1) + '"><option value="">เลือกหมอ</option>' + C.doctors.map(function (d) { return '<option' + (a.dr === d ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '<option value="__other"' + (other ? ' selected' : '') + '>อื่น ๆ (พิมพ์เอง)</option></select>' +
+      (other ? '<input class="i" data-a="dr" data-i="' + i + '" placeholder="พิมพ์ชื่อหมอ" value="' + esc(known ? '' : a.dr) + '" aria-label="ชื่อหมอ">' : '');
+  }
+  function view() {
+    var f = S.f;
+    if (S.done) return viewDone();
+    var hours = []; for (var m = 30; m <= (C.maxMinutes || 240); m += 30) hours.push(m);
+    card.innerHTML = '<div class="chead">' + mk() + '<div><b>บันทึกการทำงานนอกเวลา (OT)</b><span>' + esc(C.dept) + '</span></div></div><div class="cbody">' +
+      '<div><span class="lbl">ผู้ปฏิบัติ <em>*</em></span><div class="chips" data-g="staff">' + C.staff.map(function (s) { return '<button type="button" class="chip" aria-pressed="' + (f.staff === s.nick) + '" data-v="' + esc(s.nick) + '">' + esc(s.nick) + '</button>'; }).join('') + '</div>' +
+      (f.staff ? '<div class="small muted" style="margin-top:6px" id="mineHd">' + esc(staffName(f.staff)) + '</div>' : '') + '</div>' +
+      '<div class="grid2"><div><label class="lbl" for="fDate">วันที่ <em>*</em></label><input class="i" type="date" id="fDate" value="' + esc(f.date) + '" max="' + today() + '"><div class="small muted" style="margin-top:4px">' + thLong(f.date) + '</div></div>' +
+      '<div><span class="lbl">เวลา <em>*</em> <small>(0.00–24.00 น.)</small></span><div class="tm"><select class="i num" id="fH" aria-label="ชั่วโมง">' + range(24).map(function (h) { return '<option' + (+f.time.slice(0, 2) === h ? ' selected' : '') + '>' + pad(h) + '</option>'; }).join('') + '</select><b>.</b><select class="i num" id="fMi" aria-label="นาที">' + range(60).map(function (x) { return '<option' + (+f.time.slice(3, 5) === x ? ' selected' : '') + '>' + pad(x) + '</option>'; }).join('') + '</select><span class="muted">น.</span></div></div></div>' +
+      '<div><span class="lbl">สัตว์ที่ตรวจ <em>*</em> <small>(หลายตัวในรอบเดียวกัน กดเพิ่มได้)</small></span><div style="display:grid;gap:8px">' + f.animals.map(function (a, i) {
+        return '<div class="animal"><span class="n">ตัวที่ ' + (i + 1) + '</span>' + (f.animals.length > 1 ? '<button type="button" class="btn sm ghost rm" data-rm="' + i + '">ลบ</button>' : '') +
+          '<div class="grid3"><input class="i" data-a="pet" data-i="' + i + '" placeholder="ชื่อสัตว์" value="' + esc(a.pet) + '" aria-label="ชื่อสัตว์ตัวที่ ' + (i + 1) + '"><input class="i mono" data-a="opd" data-i="' + i + '" placeholder="OPD เช่น MA69-1251" value="' + esc(a.opd) + '" autocapitalize="characters" aria-label="OPD No. ตัวที่ ' + (i + 1) + '"></div>' + drField(a, i) + '</div>';
+      }).join('') + '</div><button type="button" class="btn sm" id="addA" style="margin-top:8px">+ เพิ่มสัตว์อีกตัว</button></div>' +
+      '<div><span class="lbl">รายการตรวจ <em>*</em> <small>(เลือกได้หลายข้อ)</small></span><div class="chips" data-g="tests">' + C.tests.map(function (t) { return '<button type="button" class="chip" aria-pressed="' + (f.tests.indexOf(t) >= 0) + '" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
+      '<input class="i" id="fOther" style="margin-top:8px" placeholder="อื่น ๆ (พิมพ์เพิ่มได้)" value="' + esc(f.testOther) + '" aria-label="รายการตรวจอื่น ๆ"></div>' +
+      '<div><span class="lbl">จำนวนชั่วโมง <em>*</em></span><div class="hrs" data-g="min">' + hours.map(function (m) { return '<button type="button" class="chip num" aria-pressed="' + (f.minutes === m) + '" data-v="' + m + '">' + hrs(m) + '</button>'; }).join('') + '</div><div class="small muted" style="margin-top:6px">' + hrsText(f.minutes) + ' (1.30 = 1 ชั่วโมงครึ่ง)</div></div>' +
+      '<div><label class="lbl" for="fNote">หมายเหตุ</label><textarea class="i" id="fNote" rows="2" placeholder="เช่น ส่งจากสาขาคลองสาม">' + esc(f.note) + '</textarea></div>' +
+      '<div class="err" id="err" role="alert" hidden></div></div>' +
+      '<div class="cfoot"><button class="btn pri" type="button" id="send">ส่งให้หัวหน้าตรวจสอบ</button><div class="mine" id="mine"></div></div>';
+    bind(); drawMine();
+  }
+  function read() {
+    var f = S.f; f.date = $('#fDate').value; f.time = $('#fH').value + ':' + $('#fMi').value; f.testOther = $('#fOther').value.trim(); f.note = $('#fNote').value.trim();
+    $$('[data-a]').forEach(function (el) { f.animals[+el.dataset.i][el.dataset.a] = el.value.trim(); });
+  }
+  function bind() {
+    var f = S.f;
+    $('#fDate').onchange = function () { read(); view(); };
+    $$('[data-g]').forEach(function (g) { $$('button', g).forEach(function (b) { b.onclick = function () {
+      read(); var k = g.dataset.g, v = b.dataset.v;
+      if (k === 'staff') { f.staff = v; store('labot_me', v); view(); loadMine(); return; }
+      if (k === 'min') f.minutes = +v; else { var i = f.tests.indexOf(v); if (i >= 0) f.tests.splice(i, 1); else f.tests.push(v); }
+      view();
+    }; }); });
+    $$('[data-dr]').forEach(function (sel) { sel.onchange = function () { read(); var a = f.animals[+sel.dataset.dr]; if (sel.value === '__other') { a.drOther = true; if (C.doctors.indexOf(a.dr) >= 0) a.dr = ''; } else { a.drOther = false; a.dr = sel.value; } view(); var t = $('[data-a="dr"][data-i="' + sel.dataset.dr + '"]'); if (t) t.focus(); }; });
+    $('#addA').onclick = function () { read(); var last = f.animals[f.animals.length - 1]; f.animals.push({ pet: '', opd: '', dr: last ? last.dr : '', drOther: last ? last.drOther : false }); view(); var els = $$('[data-a="pet"]'); els[els.length - 1].focus(); };
+    $$('[data-rm]').forEach(function (b) { b.onclick = function () { read(); f.animals.splice(+b.dataset.rm, 1); view(); }; });
+    $('#send').onclick = send;
+  }
+  function send() {
+    read(); var f = S.f, e = '', animals = f.animals.filter(function (a) { return a.pet || a.opd; });
+    if (!f.staff) e = 'กรุณาเลือกชื่อผู้ปฏิบัติ';
+    else if (!f.date) e = 'กรุณาเลือกวันที่';
+    else if (!animals.length) e = 'กรุณากรอกสัตว์ที่ตรวจอย่างน้อย 1 ตัว';
+    else if (animals.some(function (a) { return !a.pet || !a.opd; })) e = 'กรุณากรอกทั้งชื่อสัตว์และ OPD No. ของทุกตัว';
+    else if (animals.some(function (a) { return !a.dr; })) e = 'กรุณาเลือกหมอของทุกตัว';
+    else if (!f.tests.length && !f.testOther) e = 'กรุณาเลือกรายการตรวจ';
+    var el = $('#err'); el.textContent = e; el.hidden = !e; if (e) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    var b = $('#send'); b.disabled = true; b.textContent = 'กำลังส่ง…';
+    call('submit', { staff: f.staff, date: f.date, time: f.time, animals: animals.map(function (a) { return { pet: a.pet, opd: a.opd, dr: a.dr }; }), tests: f.tests.concat(f.testOther ? [f.testOther] : []), minutes: f.minutes, note: f.note, client: client })
+      .then(function (r) { S.done = r; view(); window.scrollTo(0, 0); }, function (er) { b.disabled = false; b.textContent = 'ส่งให้หัวหน้าตรวจสอบ'; el.textContent = er.message; el.hidden = false; });
+  }
+  function viewDone() {
+    var r = S.done;
+    card.innerHTML = '<div class="chead">' + mk() + '<div><b>ส่งเรียบร้อย</b><span>รอหัวหน้าตรวจสอบ</span></div></div><div class="cbody"><div class="okbox"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+      '<b class="mono" style="font-size:1.1rem">' + esc(r.id) + '</b><div>' + esc(r.staff) + ' · ' + dmy(r.date) + ' ' + tdot(r.time) + ' น. · ' + hrsText(r.minutes) + '</div><div class="small muted">' + esc(r.animals.map(function (a) { return a.pet + ' (' + a.opd + ') ' + a.dr; }).join(', ')) + '<br>' + esc(r.tests) + '</div></div></div>' +
+      '<div class="cfoot"><button class="btn pri" type="button" id="again">บันทึกรายการถัดไป</button></div>';
+    $('#again').onclick = function () { S.done = null; S.f = blank(); view(); loadMine(); };
+  }
+
+  call('config').then(function (c) {
+    C = c; S.f = blank(); view(); loadMine();
+    if (!LIVE) { var n = document.createElement('p'); n.className = 'small muted'; n.style.textAlign = 'center'; n.textContent = 'โหมดตัวอย่าง: ยังไม่ได้เชื่อมกับ Google Sheets'; card.parentNode.appendChild(n); }
+  }, function (e) {
+    card.innerHTML = '<div class="cbody"><h2>เปิดแบบฟอร์มไม่ได้</h2><div class="err">' + esc(e.message) + '</div><button class="btn pri" type="button" onclick="location.reload()">ลองใหม่</button></div>';
+  });
+})();
+</script>
+
+</html>
