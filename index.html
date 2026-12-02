@@ -181,6 +181,7 @@ table.t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ac
   function thLong(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? (+m[3]) + ' ' + MS[+m[2] - 1] + ' ' + (+m[1] + 543) : ''; }
   function dmy(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? (+m[3]) + '/' + (+m[2]) + '/' + String(+m[1] + 543).slice(2) : ''; }
   function tdot(t) { return String(t || '').replace(':', '.'); }
+  function trange(r) { return tdot(r.time) + (r.timeOut ? '–' + tdot(r.timeOut) : ''); }
   function bkk() { return new Date(Date.now() + 7 * 3600000); }
   function today() { var d = bkk(); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
   function nowTime() { var d = bkk(); return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); }
@@ -204,8 +205,9 @@ table.t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ac
     function seed() {
       var ym = nowS().slice(0, 7), out = [], n = 0, names = {}; CFG.staff.forEach(function (s) { names[s.nick] = s.name; });
       function R(day, time, staff, animals, tests, min, status, note) {
+        var tm = +time.slice(0, 2) * 60 + +time.slice(3, 5) + min, timeOut = p2(Math.floor(tm / 60) % 24) + ':' + p2(tm % 60);
         n++; var d = ym + '-' + p2(Math.min(day, +nowS().slice(8, 10)));
-        out.push({ id: 'OT' + String(+ym.slice(0, 4) + 543).slice(2) + ym.slice(5, 7) + '-' + String(n).padStart(3, '0'), createdAt: d + ' ' + time + ':00', date: d, time: time, staff: staff, staffName: names[staff], animals: animals, tests: tests, minutes: min, note: note || '', status: status, reviewer: status === 'pending' ? '' : 'พี่แอน', reviewedAt: status === 'pending' ? '' : d + ' 09:00:00', reason: status === 'rejected' ? 'ทำต่อจากรายการก่อนหน้า นับรวมแล้ว' : '' });
+        out.push({ id: 'OT' + String(+ym.slice(0, 4) + 543).slice(2) + ym.slice(5, 7) + '-' + String(n).padStart(3, '0'), createdAt: d + ' ' + time + ':00', date: d, time: time, timeOut: timeOut, staff: staff, staffName: names[staff], animals: animals, tests: tests, minutes: min, note: note || '', status: status, reviewer: status === 'pending' ? '' : 'พี่แอน', reviewedAt: status === 'pending' ? '' : d + ' 09:00:00', reason: status === 'rejected' ? 'ทำต่อจากรายการก่อนหน้า นับรวมแล้ว' : '' });
       }
       R(2, '19:48', 'แก้ม', [{ pet: 'ทองคำ', opd: 'MA69-1251', dr: 'อ.เอก' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'approved');
       R(3, '22:06', 'แก้ม', [{ pet: 'ข้าวปุ้น', opd: 'MA69-1255', dr: 'อ.เนย' }], 'ตรวจเลือดด่วน + CBC + Blood chem', 60, 'approved');
@@ -231,10 +233,10 @@ table.t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ac
         load(); var st = db.cfg.staff.filter(function (x) { return x.nick === d.staff; })[0]; if (!st) throw new Error('กรุณาเลือกชื่อผู้ปฏิบัติ');
         if (d.date > nowS().slice(0, 10)) throw new Error('วันที่ต้องไม่เกินวันนี้');
         var pre = 'OT' + String(+d.date.slice(0, 4) + 543).slice(2) + d.date.slice(5, 7) + '-', n = db.rows.filter(function (r) { return r.id.indexOf(pre) === 0; }).length + 1;
-        var r = { id: pre + String(n).padStart(3, '0'), createdAt: nowS(), date: d.date, time: d.time, staff: st.nick, staffName: st.name, animals: d.animals.map(function (a) { return { pet: a.pet, opd: a.opd.toUpperCase(), dr: a.dr }; }), tests: d.tests.join(' + '), minutes: chkMin(d.minutes), note: d.note || '', status: 'pending', reviewer: '', reviewedAt: '', reason: '' };
+        var r = { id: pre + String(n).padStart(3, '0'), createdAt: nowS(), date: d.date, time: d.time, timeOut: d.timeOut, staff: st.nick, staffName: st.name, animals: d.animals.map(function (a) { return { pet: a.pet, opd: a.opd.toUpperCase(), dr: a.dr }; }), tests: d.tests.join(' + '), minutes: chkMin(d.minutes), note: d.note || '', status: 'pending', reviewer: '', reviewedAt: '', reason: '' };
         db.rows.push(r); save(); return r;
       },
-      mine: function (nick, ym) { load(); return db.rows.filter(function (r) { return !r.deleted && r.staff === nick && r.date.slice(0, 7) === ym; }).map(function (r) { return { id: r.id, date: r.date, time: r.time, pets: r.animals.map(function (a) { return a.pet; }), minutes: r.minutes, status: r.status, reason: r.reason }; }); },
+      mine: function (nick, ym) { load(); return db.rows.filter(function (r) { return !r.deleted && r.staff === nick && r.date.slice(0, 7) === ym; }).map(function (r) { return { id: r.id, date: r.date, time: r.time, timeOut: r.timeOut, pets: r.animals.map(function (a) { return a.pet; }), minutes: r.minutes, status: r.status, reason: r.reason }; }); },
       login: function (u, p) { load(); var x = db.users.filter(function (y) { return y.username === String(u).trim().toLowerCase() && y.pw === p && y.active !== false; })[0]; if (!x) throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'); var t = 'd' + Math.random().toString(36).slice(2); sess[t] = x; return { token: t, user: { username: x.username, name: x.name, role: x.role } }; },
       logout: function (t) { delete sess[t]; return true; },
       bootstrap: function (t) { var u = who(t), c = db.cfg; return { user: { username: u.username, name: u.name, role: u.role }, config: { orgName: c.orgName, dept: c.dept, headTitle: c.headTitle, staff: c.staff, appUrl: c.appUrl, maxMinutes: c.maxMinutes } }; },
@@ -265,7 +267,8 @@ table.t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ac
 
   var C = null, card = $('#card');
   var S = { f: null, done: null, mine: null };
-  function blank() { var me = store('labot_me') || ''; if (C && !C.staff.some(function (s) { return s.nick === me; })) me = ''; return { staff: me, date: today(), time: nowTime(), animals: [{ pet: '', opd: '', dr: '', drOther: false }], tests: [], testOther: '', minutes: 60, note: '' }; }
+  function blank() { var me = store('labot_me') || ''; if (C && !C.staff.some(function (s) { return s.nick === me; })) me = ''; var out = nowTime(), st = (+out.slice(0, 2) * 60 + +out.slice(3, 5) + 1380) % 1440;
+    return { staff: me, date: today(), time: pad(Math.floor(st / 60)) + ':' + pad(st % 60), timeOut: out, auto: true, animals: [{ pet: '', opd: '', dr: '', drOther: false }], tests: [], testOther: '', minutes: 60, note: '' }; }
   function staffName(n) { var s = C.staff.filter(function (x) { return x.nick === n; })[0]; return s ? s.name : ''; }
   function loadMine() {
     var f = S.f; S.mine = null; if (!f.staff) return;
@@ -277,7 +280,7 @@ table.t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ac
     var ok = S.mine.filter(function (r) { return r.status !== 'rejected'; }).reduce(function (a, r) { return a + r.minutes; }, 0);
     if (hd) hd.textContent = esc(staffName(S.f.staff)) + ' · เดือนนี้ ' + S.mine.length + ' รายการ ' + hrsText(ok);
     box.innerHTML = S.mine.length ? '<div class="small muted">รายการของฉันเดือนนี้</div>' + S.mine.slice().sort(function (a, b) { return a.date + a.time < b.date + b.time ? 1 : -1; }).slice(0, 6).map(function (r) {
-      return '<div class="row"><span>' + dmy(r.date) + ' ' + tdot(r.time) + ' น. · ' + esc(r.pets.join(', ')) + ' · ' + hrs(r.minutes) + ' ชม.' + (r.reason ? '<div class="r">เหตุผล: ' + esc(r.reason) + '</div>' : '') + '</span>' + pill(r.status) + '</div>';
+      return '<div class="row"><span>' + dmy(r.date) + ' ' + trange(r) + ' น. · ' + esc(r.pets.join(', ')) + ' · ' + hrs(r.minutes) + ' ชม.' + (r.reason ? '<div class="r">เหตุผล: ' + esc(r.reason) + '</div>' : '') + '</span>' + pill(r.status) + '</div>';
     }).join('') : '';
   }
   function drField(a, i) {
@@ -292,31 +295,39 @@ table.t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ac
     card.innerHTML = '<div class="chead">' + mk() + '<div><b>บันทึกการทำงานนอกเวลา (OT)</b><span>' + esc(C.dept) + '</span></div></div><div class="cbody">' +
       '<div><span class="lbl">ผู้ปฏิบัติ <em>*</em></span><div class="chips" data-g="staff">' + C.staff.map(function (s) { return '<button type="button" class="chip" aria-pressed="' + (f.staff === s.nick) + '" data-v="' + esc(s.nick) + '">' + esc(s.nick) + '</button>'; }).join('') + '</div>' +
       (f.staff ? '<div class="small muted" style="margin-top:6px" id="mineHd">' + esc(staffName(f.staff)) + '</div>' : '') + '</div>' +
-      '<div class="grid2"><div><label class="lbl" for="fDate">วันที่ <em>*</em></label><input class="i" type="date" id="fDate" value="' + esc(f.date) + '" max="' + today() + '"><div class="small muted" style="margin-top:4px">' + thLong(f.date) + '</div></div>' +
-      '<div><span class="lbl">เวลา <em>*</em> <small>(0.00–24.00 น.)</small></span><div class="tm"><select class="i num" id="fH" aria-label="ชั่วโมง">' + range(24).map(function (h) { return '<option' + (+f.time.slice(0, 2) === h ? ' selected' : '') + '>' + pad(h) + '</option>'; }).join('') + '</select><b>.</b><select class="i num" id="fMi" aria-label="นาที">' + range(60).map(function (x) { return '<option' + (+f.time.slice(3, 5) === x ? ' selected' : '') + '>' + pad(x) + '</option>'; }).join('') + '</select><span class="muted">น.</span></div></div></div>' +
+      '<div><label class="lbl" for="fDate">วันที่ <em>*</em> <small>(วันที่เริ่มทำ)</small></label><input class="i" type="date" id="fDate" value="' + esc(f.date) + '" max="' + today() + '"><div class="small muted" style="margin-top:4px">' + thLong(f.date) + '</div></div>' +
+      '<div class="grid2"><div><span class="lbl">เวลาเริ่ม <em>*</em></span>' + tPick('fH', 'fMi', f.time, 'เวลาเริ่ม') + '</div><div><span class="lbl">เวลาออก <em>*</em></span>' + tPick('oH', 'oMi', f.timeOut, 'เวลาออก') + '</div></div>' +
+      '<div class="small muted" style="margin-top:-8px">' + spanText(f) + '</div>' +
       '<div><span class="lbl">สัตว์ที่ตรวจ <em>*</em> <small>(หลายตัวในรอบเดียวกัน กดเพิ่มได้)</small></span><div style="display:grid;gap:8px">' + f.animals.map(function (a, i) {
         return '<div class="animal"><span class="n">ตัวที่ ' + (i + 1) + '</span>' + (f.animals.length > 1 ? '<button type="button" class="btn sm ghost rm" data-rm="' + i + '">ลบ</button>' : '') +
           '<div class="grid3"><input class="i" data-a="pet" data-i="' + i + '" placeholder="ชื่อสัตว์" value="' + esc(a.pet) + '" aria-label="ชื่อสัตว์ตัวที่ ' + (i + 1) + '"><input class="i mono" data-a="opd" data-i="' + i + '" placeholder="OPD เช่น MA69-1251" value="' + esc(a.opd) + '" autocapitalize="characters" aria-label="OPD No. ตัวที่ ' + (i + 1) + '"></div>' + drField(a, i) + '</div>';
       }).join('') + '</div><button type="button" class="btn sm" id="addA" style="margin-top:8px">+ เพิ่มสัตว์อีกตัว</button></div>' +
       '<div><span class="lbl">รายการตรวจ <em>*</em> <small>(เลือกได้หลายข้อ)</small></span><div class="chips" data-g="tests">' + C.tests.map(function (t) { return '<button type="button" class="chip" aria-pressed="' + (f.tests.indexOf(t) >= 0) + '" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
       '<input class="i" id="fOther" style="margin-top:8px" placeholder="อื่น ๆ (พิมพ์เพิ่มได้)" value="' + esc(f.testOther) + '" aria-label="รายการตรวจอื่น ๆ"></div>' +
-      '<div><span class="lbl">จำนวนชั่วโมง <em>*</em></span><div class="hrs" data-g="min">' + hours.map(function (m) { return '<button type="button" class="chip num" aria-pressed="' + (f.minutes === m) + '" data-v="' + m + '">' + hrs(m) + '</button>'; }).join('') + '</div><div class="small muted" style="margin-top:6px">' + hrsText(f.minutes) + ' (1.30 = 1 ชั่วโมงครึ่ง)</div></div>' +
+      '<div><span class="lbl">จำนวนชั่วโมง <em>*</em></span><div class="hrs" data-g="min">' + hours.map(function (m) { return '<button type="button" class="chip num" aria-pressed="' + (f.minutes === m) + '" data-v="' + m + '">' + hrs(m) + '</button>'; }).join('') + '</div><div class="small muted" style="margin-top:6px">' + hrsText(f.minutes) + ' (1.30 = 1 ชั่วโมงครึ่ง)' + (f.auto ? ' · คำนวณจากเวลาเริ่ม–ออก' : '') + '</div></div>' +
       '<div><label class="lbl" for="fNote">หมายเหตุ</label><textarea class="i" id="fNote" rows="2" placeholder="เช่น ส่งจากสาขาคลองสาม">' + esc(f.note) + '</textarea></div>' +
       '<div class="err" id="err" role="alert" hidden></div></div>' +
       '<div class="cfoot"><button class="btn pri" type="button" id="send">ส่งให้หัวหน้าตรวจสอบ</button><div class="mine" id="mine"></div></div>';
     bind(); drawMine();
   }
+  function tPick(h, m, t, lab) {
+    return '<div class="tm"><select class="i num" id="' + h + '" data-t aria-label="' + lab + ' ชั่วโมง">' + range(24).map(function (x) { return '<option' + (+t.slice(0, 2) === x ? ' selected' : '') + '>' + pad(x) + '</option>'; }).join('') + '</select><b>.</b><select class="i num" id="' + m + '" data-t aria-label="' + lab + ' นาที">' + range(60).map(function (x) { return '<option' + (+t.slice(3, 5) === x ? ' selected' : '') + '>' + pad(x) + '</option>'; }).join('') + '</select><span class="muted">น.</span></div>';
+  }
+  function span(f) { var m = (+f.timeOut.slice(0, 2) * 60 + +f.timeOut.slice(3, 5)) - (+f.time.slice(0, 2) * 60 + +f.time.slice(3, 5)); return m <= 0 ? m + 1440 : m; }
+  function spanText(f) { var m = span(f); return tdot(f.time) + '–' + tdot(f.timeOut) + ' น. = ' + hrsText(m) + (m >= 1440 - 60 || +f.timeOut.replace(':', '') < +f.time.replace(':', '') ? ' (ออกหลังเที่ยงคืน)' : ''); }
+  function autoMin(f) { var mx = C.maxMinutes || 240, m = Math.floor(span(f) / 30) * 30; f.minutes = Math.max(30, Math.min(mx, m)); }
   function read() {
-    var f = S.f; f.date = $('#fDate').value; f.time = $('#fH').value + ':' + $('#fMi').value; f.testOther = $('#fOther').value.trim(); f.note = $('#fNote').value.trim();
+    var f = S.f; f.date = $('#fDate').value; f.time = $('#fH').value + ':' + $('#fMi').value; f.timeOut = $('#oH').value + ':' + $('#oMi').value; f.testOther = $('#fOther').value.trim(); f.note = $('#fNote').value.trim();
     $$('[data-a]').forEach(function (el) { f.animals[+el.dataset.i][el.dataset.a] = el.value.trim(); });
   }
   function bind() {
     var f = S.f;
     $('#fDate').onchange = function () { read(); view(); };
+    $$('[data-t]').forEach(function (el) { el.onchange = function () { read(); f.auto = true; autoMin(f); view(); }; });
     $$('[data-g]').forEach(function (g) { $$('button', g).forEach(function (b) { b.onclick = function () {
       read(); var k = g.dataset.g, v = b.dataset.v;
       if (k === 'staff') { f.staff = v; store('labot_me', v); view(); loadMine(); return; }
-      if (k === 'min') f.minutes = +v; else { var i = f.tests.indexOf(v); if (i >= 0) f.tests.splice(i, 1); else f.tests.push(v); }
+      if (k === 'min') { f.minutes = +v; f.auto = false; } else { var i = f.tests.indexOf(v); if (i >= 0) f.tests.splice(i, 1); else f.tests.push(v); }
       view();
     }; }); });
     $$('[data-dr]').forEach(function (sel) { sel.onchange = function () { read(); var a = f.animals[+sel.dataset.dr]; if (sel.value === '__other') { a.drOther = true; if (C.doctors.indexOf(a.dr) >= 0) a.dr = ''; } else { a.drOther = false; a.dr = sel.value; } view(); var t = $('[data-a="dr"][data-i="' + sel.dataset.dr + '"]'); if (t) t.focus(); }; });
@@ -332,21 +343,23 @@ table.t input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ac
     else if (animals.some(function (a) { return !a.pet || !a.opd; })) e = 'กรุณากรอกทั้งชื่อสัตว์และ OPD No. ของทุกตัว';
     else if (animals.some(function (a) { return !a.dr; })) e = 'กรุณาเลือกหมอของทุกตัว';
     else if (!f.tests.length && !f.testOther) e = 'กรุณาเลือกรายการตรวจ';
+    else if (span(f) < 30) e = 'เวลาออกต้องหลังเวลาเริ่มอย่างน้อย 30 นาที';
+    else if (f.minutes > span(f)) e = 'จำนวนชั่วโมงมากกว่าช่วงเวลาเริ่ม–ออก (' + hrsText(span(f)) + ')';
     var el = $('#err'); el.textContent = e; el.hidden = !e; if (e) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     var b = $('#send'); b.disabled = true; b.textContent = 'กำลังส่ง…';
-    call('submit', { staff: f.staff, date: f.date, time: f.time, animals: animals.map(function (a) { return { pet: a.pet, opd: a.opd, dr: a.dr }; }), tests: f.tests.concat(f.testOther ? [f.testOther] : []), minutes: f.minutes, note: f.note, client: client })
+    call('submit', { staff: f.staff, date: f.date, time: f.time, timeOut: f.timeOut, animals: animals.map(function (a) { return { pet: a.pet, opd: a.opd, dr: a.dr }; }), tests: f.tests.concat(f.testOther ? [f.testOther] : []), minutes: f.minutes, note: f.note, client: client })
       .then(function (r) { S.done = r; view(); window.scrollTo(0, 0); }, function (er) { b.disabled = false; b.textContent = 'ส่งให้หัวหน้าตรวจสอบ'; el.textContent = er.message; el.hidden = false; });
   }
   function viewDone() {
     var r = S.done;
     card.innerHTML = '<div class="chead">' + mk() + '<div><b>ส่งเรียบร้อย</b><span>รอหัวหน้าตรวจสอบ</span></div></div><div class="cbody"><div class="okbox"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-      '<b class="mono" style="font-size:1.1rem">' + esc(r.id) + '</b><div>' + esc(r.staff) + ' · ' + dmy(r.date) + ' ' + tdot(r.time) + ' น. · ' + hrsText(r.minutes) + '</div><div class="small muted">' + esc(r.animals.map(function (a) { return a.pet + ' (' + a.opd + ') ' + a.dr; }).join(', ')) + '<br>' + esc(r.tests) + '</div></div></div>' +
+      '<b class="mono" style="font-size:1.1rem">' + esc(r.id) + '</b><div>' + esc(r.staff) + ' · ' + dmy(r.date) + ' ' + trange(r) + ' น. · ' + hrsText(r.minutes) + '</div><div class="small muted">' + esc(r.animals.map(function (a) { return a.pet + ' (' + a.opd + ') ' + a.dr; }).join(', ')) + '<br>' + esc(r.tests) + '</div></div></div>' +
       '<div class="cfoot"><button class="btn pri" type="button" id="again">บันทึกรายการถัดไป</button></div>';
-    $('#again').onclick = function () { S.done = null; S.f = blank(); view(); loadMine(); };
+    $('#again').onclick = function () { S.done = null; S.f = blank(); autoMin(S.f); view(); loadMine(); };
   }
 
   call('config').then(function (c) {
-    C = c; S.f = blank(); view(); loadMine();
+    C = c; S.f = blank(); autoMin(S.f); view(); loadMine();
     if (!LIVE) { var n = document.createElement('p'); n.className = 'small muted'; n.style.textAlign = 'center'; n.textContent = 'โหมดตัวอย่าง: ยังไม่ได้เชื่อมกับ Google Sheets'; card.parentNode.appendChild(n); }
   }, function (e) {
     card.innerHTML = '<div class="cbody"><h2>เปิดแบบฟอร์มไม่ได้</h2><div class="err">' + esc(e.message) + '</div><button class="btn pri" type="button" onclick="location.reload()">ลองใหม่</button></div>';
